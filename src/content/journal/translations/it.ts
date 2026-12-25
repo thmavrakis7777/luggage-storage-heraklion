@@ -3,9 +3,9 @@ import type { PostContent, TranslatedSlug } from '../types';
 export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-lockers-vs-staffed-storage-heraklion': {
     title: 'Armadietti per bagagli a Heraklion o deposito con personale: quale scegliere?',
-    metaTitle: 'Armadietti per bagagli a Heraklion: prezzi e confronto',
+    metaTitle: 'Armadietti per bagagli a Heraklion o deposito?',
     description:
-      'A Heraklion un armadietto per bagagli costa da €5 per 24 ore. Confrontalo con un deposito con personale da €2.70 al giorno: prezzo, misure, sicurezza e orari.',
+      'Cerchi armadietti per bagagli a Heraklion? Ecco il nostro deposito con personale: ogni misura, locale chiuso a chiave, da €2.70 al giorno online.',
     body: [
       {
         type: 'p',
@@ -22,7 +22,6 @@ export const translations: Record<TranslatedSlug, PostContent> = {
           'Gli scomparti hanno misure fisse: una valigia grande, più bagagli insieme o una bici potrebbero non entrarci.',
           'Molti armadietti si pagano a ore o per un periodo fisso. Prima di decidere, controlla quanto costa una sosta più lunga.',
           'Se il codice, la chiave o il pagamento non funzionano, potrebbe non esserci nessuno sul posto ad aiutarti.',
-          'Diversi locali con armadietti a Heraklion sono aperti 24 ore su 24. Se ti servono i bagagli nel cuore della notte, è un vantaggio reale.',
         ],
       },
       { type: 'h2', text: 'Come funziona il nostro deposito' },
@@ -49,24 +48,23 @@ export const translations: Record<TranslatedSlug, PostContent> = {
         type: 'p',
         text: 'I nostri prezzi sono per bagaglio, al giorno: €3 per uno zaino, €4 per un bagaglio a mano o una valigia media e €5 per una valigia grande. Prenotando online hai il 10% di sconto, che diventa il 25% da 3 giorni in su. Contano sia il giorno di consegna sia quello di ritiro. Trovi tutti i dettagli, con esempi, nella pagina sui [prezzi del deposito bagagli a Heraklion](/journal/luggage-storage-prices-heraklion).',
       },
-      { type: 'h2', text: 'Prezzi degli armadietti a Heraklion a confronto' },
+      { type: 'h2', text: 'Prezzi del deposito e degli armadietti a Heraklion' },
       {
         type: 'p',
-        text: 'A dicembre 2026 abbiamo controllato i prezzi pubblicati online da tre gestori di armadietti self-service a Heraklion. Gli armadietti si pagano a scomparto, da noi si paga a bagaglio. I nostri prezzi qui sotto includono lo sconto online del 10%, o del 25% da tre giorni.',
+        text: 'Per i bagagli consegnati e ritirati in giornata, ecco quanto paghi da noi con il 10% di sconto online, accanto ai prezzi per 24 ore pubblicati a dicembre 2026 sui siti di tre gestori di armadietti a Heraklion.',
       },
       {
         type: 'table',
-        head: ['Cosa lasci', 'Da noi, prenotando online', 'Armadietti'],
+        head: ['Cosa lasci', 'Da noi, prenotando online', 'Armadietti, 24 ore'],
         rows: [
-          ['Zaino, in giornata', '€2.70', '€5–12'],
-          ['Bagaglio a mano o valigia media, in giornata', '€3.60', '€5–14'],
-          ['Valigia grande, in giornata', '€4.50', '€5–16'],
-          ['Valigia grande, da lunedì a mercoledì', '€11.25', '€10–30'],
+          ['Zaino', '€2.70', '€5–12'],
+          ['Bagaglio a mano o valigia media', '€3.60', '€5–14'],
+          ['Valigia grande', '€4.50', '€5–16'],
         ],
       },
       {
         type: 'p',
-        text: 'I prezzi degli armadietti sono per 24 ore, o per due volte 24 ore nell\'ultima riga, e possono cambiare: controllali prima di andare. Alcuni gestori fanno pagare anche a ore, da circa €2–3 per la prima. Un armadietto può quindi costare meno per una sosta molto breve o quando più borse piccole condividono uno scomparto. Noi contiamo sia il giorno di consegna sia quello di ritiro: per una sola notte, confronta i totali.',
+        text: 'Il nostro prezzo è per bagaglio; quello degli armadietti è per scomparto e dipende dalla misura. Alcuni gestori hanno anche tariffe orarie. I prezzi possono cambiare.',
       },
       { type: 'h2', text: 'Quando puoi consegnare e ritirare' },
       {
@@ -76,7 +74,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: 'Quale scegliere?' },
       {
         type: 'p',
-        text: 'Un armadietto può bastare per una sosta breve, per più borse piccole che stanno nello stesso scomparto o se ti serve accedere fuori dai nostri orari. Il deposito con personale conviene se hai una valigia grande o qualcosa di ingombrante come un passeggino, una bici o una tavola da surf, se vuoi lasciare i bagagli per più giorni o se preferisci semplicemente affidarli a una persona.',
+        text: 'Il deposito con personale è la scelta giusta se hai una valigia grande o qualcosa di ingombrante come un passeggino, una bici o una tavola da surf, se vuoi lasciare i bagagli per più giorni o se preferisci semplicemente affidarli a una persona.',
       },
       {
         type: 'p',
@@ -87,7 +85,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-storage-heraklion-complete-guide': {
     title: 'Dove lasciare i bagagli a Heraklion: la guida completa',
     description:
-      'Dove lasciare le valigie nel centro di Heraklion, quanto costa, gli orari, come si prenota e quando basta un armadietto.',
+      'Dove lasciare le valigie nel centro di Heraklion, quanto costa, gli orari, come si prenota e come custodiamo i tuoi bagagli.',
     body: [
       {
         type: 'p',
@@ -159,7 +157,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: 'Armadietto o deposito con personale?' },
       {
         type: 'p',
-        text: 'Molti cercano prima di tutto un armadietto. Per una sosta breve può bastare, ma gli scomparti hanno misure fisse e di solito sono self-service. Da noi una persona prende i tuoi bagagli e una persona te li restituisce. Valigie grandi, tanti bagagli o forme ingombranti non sono un problema. Trovi il confronto completo, con i prezzi, in [armadietti o deposito con personale](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Molti cercano prima di tutto un armadietto. Gli scomparti hanno misure fisse e di solito sono self-service. Da noi una persona prende i tuoi bagagli e una persona te li restituisce. Valigie grandi, tanti bagagli o forme ingombranti non sono un problema. Trovi il confronto completo in [armadietti o deposito con personale](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'È sicuro?' },
       {
@@ -291,7 +289,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       },
       {
         type: 'p',
-        text: 'Per un confronto con gli armadietti, leggi [quanto costano gli armadietti per bagagli a Heraklion](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Per capire in cosa siamo diversi dagli armadietti, leggi [armadietti o deposito con personale](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'Come e quando si paga' },
       {

@@ -3,9 +3,9 @@ import type { PostContent, TranslatedSlug } from '../types';
 export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-lockers-vs-staffed-storage-heraklion': {
     title: 'Taquillas para equipaje en Heraklion o consigna con personal: ¿qué elegir?',
-    metaTitle: 'Taquillas para equipaje en Heraklion: precios',
+    metaTitle: 'Taquillas en Heraklion o consigna con personal',
     description:
-      'Una taquilla para equipaje en Heraklion cuesta desde €5 por 24 horas. Compárala con una consigna con personal desde €2.70 al día: precio, tamaño, seguridad y horario.',
+      '¿Buscas taquillas para equipaje en Heraklion? Así es nuestra consigna con personal: cualquier tamaño, cuarto cerrado con llave y desde €2.70 al día online.',
     body: [
       {
         type: 'p',
@@ -22,7 +22,6 @@ export const translations: Record<TranslatedSlug, PostContent> = {
           'Los compartimentos tienen tamaños fijos: puede que una maleta grande, varios bultos o una bici no quepan.',
           'Muchas taquillas se cobran por horas o por un periodo fijo. Comprueba cuánto cuesta dejar el equipaje más tiempo antes de decidirte.',
           'Si falla el código, la llave o el pago, puede que no haya nadie allí para ayudarte.',
-          'Varios locales de taquillas de Heraklion abren las 24 horas. Si necesitas tu equipaje en plena noche, es una ventaja real.',
         ],
       },
       { type: 'h2', text: 'Cómo funciona nuestra consigna' },
@@ -49,24 +48,23 @@ export const translations: Record<TranslatedSlug, PostContent> = {
         type: 'p',
         text: 'Nuestros precios son por bulto y día: €3 por una mochila, €4 por una maleta de cabina o mediana y €5 por una maleta grande. Al reservar online tienes un 10% de descuento, que pasa a ser del 25% a partir de 3 días. Cuentan tanto el día de entrega como el de recogida. Tienes todos los detalles, con ejemplos, en [los precios de la consigna en Heraklion](/journal/luggage-storage-prices-heraklion).',
       },
-      { type: 'h2', text: 'Comparación de precios con las taquillas de Heraklion' },
+      { type: 'h2', text: 'Precios de la consigna y de las taquillas en Heraklion' },
       {
         type: 'p',
-        text: 'En diciembre de 2026 consultamos los precios que publican en su web tres empresas de taquillas de autoservicio de Heraklion. Las taquillas se cobran por compartimento; nosotros cobramos por bulto. Nuestros precios de la tabla incluyen el descuento online del 10%, o del 25% a partir de tres días.',
+        text: 'Para equipaje que entregas y recoges el mismo día, esto es lo que pagas con nosotros con el 10% de descuento online, junto a los precios por 24 horas que publicaban en su web tres empresas de taquillas de Heraklion en diciembre de 2026.',
       },
       {
         type: 'table',
-        head: ['Qué dejas', 'Con nosotros, reservando online', 'Taquillas'],
+        head: ['Qué dejas', 'Con nosotros, reservando online', 'Taquillas, 24 horas'],
         rows: [
-          ['Mochila, en el día', '€2.70', '€5–12'],
-          ['Maleta de cabina o mediana, en el día', '€3.60', '€5–14'],
-          ['Maleta grande, en el día', '€4.50', '€5–16'],
-          ['Maleta grande, de lunes a miércoles', '€11.25', '€10–30'],
+          ['Mochila', '€2.70', '€5–12'],
+          ['Maleta de cabina o mediana', '€3.60', '€5–14'],
+          ['Maleta grande', '€4.50', '€5–16'],
         ],
       },
       {
         type: 'p',
-        text: 'Los precios de las taquillas son por 24 horas, o por dos periodos de 24 horas en la última fila, y pueden cambiar, así que compruébalos antes de ir. Algunas empresas también cobran por horas, desde unos €2–3 la primera, de modo que una taquilla puede salir más barata para una parada muy corta o cuando varias bolsas pequeñas comparten compartimento. Nosotros contamos el día de entrega y el de recogida: para una sola noche, compara los totales.',
+        text: 'Nuestro precio es por bulto; el de las taquillas es por compartimento y depende de su tamaño. Algunas empresas también tienen tarifas por hora. Los precios pueden cambiar.',
       },
       { type: 'h2', text: 'Cuándo puedes entregar y recoger' },
       {
@@ -76,7 +74,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: '¿Qué te conviene?' },
       {
         type: 'p',
-        text: 'Una taquilla puede bastar para una parada corta, para varias bolsas pequeñas que quepan en un compartimento o si necesitas acceso fuera de nuestro horario. La consigna con personal tiene más sentido si llevas una maleta grande o algo voluminoso como un carrito de bebé, una bici o una tabla de surf, si vas a dejar el equipaje varios días o si simplemente prefieres confiárselo a una persona.',
+        text: 'La consigna con personal es la mejor opción si llevas una maleta grande o algo voluminoso como un carrito de bebé, una bici o una tabla de surf, si vas a dejar el equipaje varios días o si simplemente prefieres confiárselo a una persona.',
       },
       {
         type: 'p',
@@ -87,7 +85,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-storage-heraklion-complete-guide': {
     title: 'Dónde dejar las maletas en Heraklion: guía completa',
     description:
-      'Dónde dejar el equipaje en el centro de Heraklion, cuánto cuesta, horarios, cómo se reserva y cuándo basta con una taquilla.',
+      'Dónde dejar el equipaje en el centro de Heraklion, cuánto cuesta, horarios, cómo se reserva y cómo guardamos tus maletas.',
     body: [
       {
         type: 'p',
@@ -159,7 +157,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: '¿Taquilla o consigna con personal?' },
       {
         type: 'p',
-        text: 'Mucha gente empieza buscando taquillas. Para una parada corta pueden bastar, pero los compartimentos tienen tamaños fijos y suelen ser de autoservicio. Con nosotros, una persona recibe tu equipaje y una persona te lo devuelve. Las maletas grandes, los grupos con muchos bultos o las formas incómodas no son problema. Tienes la comparación completa, con precios, en [taquillas o consigna con personal](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Mucha gente empieza buscando taquillas. Los compartimentos tienen tamaños fijos y suelen ser de autoservicio. Con nosotros, una persona recibe tu equipaje y una persona te lo devuelve. Las maletas grandes, los grupos con muchos bultos o las formas incómodas no son problema. Tienes la comparación completa en [taquillas o consigna con personal](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: '¿Es seguro?' },
       {
@@ -291,7 +289,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       },
       {
         type: 'p',
-        text: 'Si quieres comparar con las taquillas, mira [cuánto cuestan las taquillas en Heraklion](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Para ver en qué nos diferenciamos de las taquillas, lee [taquillas o consigna con personal](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'Cómo y cuándo se paga' },
       {

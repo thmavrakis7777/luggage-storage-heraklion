@@ -3,9 +3,9 @@ import type { PostContent, TranslatedSlug } from '../types';
 export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-lockers-vs-staffed-storage-heraklion': {
     title: 'Casiers à bagages à Héraklion ou consigne avec personnel : que choisir ?',
-    metaTitle: 'Casiers à bagages à Héraklion : prix et alternatives',
+    metaTitle: 'Casiers à bagages à Héraklion ou consigne ?',
     description:
-      'À Héraklion, un casier à bagages coûte à partir de €5 pour 24 heures. Comparez avec une consigne tenue par du personnel, dès €2.70 par jour : prix, taille, sécurité, horaires.',
+      'Vous cherchez des casiers à bagages à Héraklion ? Découvrez notre consigne avec personnel : toutes tailles, pièce fermée à clé, dès €2.70 par jour en ligne.',
     body: [
       {
         type: 'p',
@@ -22,7 +22,6 @@ export const translations: Record<TranslatedSlug, PostContent> = {
           'Les compartiments ont des tailles fixes : une grande valise, plusieurs bagages ou un vélo peuvent ne pas y entrer.',
           'Beaucoup de casiers sont facturés à l\'heure ou pour une durée fixe. Vérifiez le prix d\'une garde plus longue avant de vous engager.',
           'En cas de problème de code, de clé ou de paiement, il n\'y a pas toujours quelqu\'un sur place pour vous aider.',
-          'Plusieurs salles de casiers à Héraklion sont ouvertes 24h/24. Si vous avez besoin de vos bagages en pleine nuit, c\'est un vrai avantage.',
         ],
       },
       { type: 'h2', text: 'Comment fonctionne notre consigne' },
@@ -49,24 +48,23 @@ export const translations: Record<TranslatedSlug, PostContent> = {
         type: 'p',
         text: 'Nos prix s\'entendent par bagage et par jour : €3 pour un sac à dos, €4 pour une valise cabine ou moyenne et €5 pour une grande valise. La réservation en ligne donne droit à 10% de réduction, remplacés par 25% à partir de 3 jours. Le jour du dépôt et celui du retrait comptent tous les deux. Tous les détails, avec des exemples, sont dans notre page sur [les tarifs de la consigne à Héraklion](/journal/luggage-storage-prices-heraklion).',
       },
-      { type: 'h2', text: 'Le prix des casiers à Héraklion, comparé' },
+      { type: 'h2', text: 'Prix de la consigne et des casiers à Héraklion' },
       {
         type: 'p',
-        text: 'En décembre 2026, nous avons relevé les prix publiés en ligne par trois exploitants de casiers en libre-service à Héraklion. Les casiers se paient au compartiment ; chez nous, c\'est au bagage. Nos prix ci-dessous comprennent la réduction en ligne de 10%, ou de 25% à partir de trois jours.',
+        text: 'Pour des bagages déposés et récupérés le même jour, voici ce que vous payez chez nous avec les 10% de réduction en ligne, à côté des prix pour 24 heures publiés en décembre 2026 sur les sites de trois exploitants de casiers à Héraklion.',
       },
       {
         type: 'table',
-        head: ['Ce que vous laissez', 'Chez nous, réservé en ligne', 'Casiers'],
+        head: ['Ce que vous laissez', 'Chez nous, réservé en ligne', 'Casiers, 24 heures'],
         rows: [
-          ['Sac à dos, dans la journée', '€2.70', '€5–12'],
-          ['Valise cabine ou moyenne, dans la journée', '€3.60', '€5–14'],
-          ['Grande valise, dans la journée', '€4.50', '€5–16'],
-          ['Grande valise, du lundi au mercredi', '€11.25', '€10–30'],
+          ['Sac à dos', '€2.70', '€5–12'],
+          ['Valise cabine ou moyenne', '€3.60', '€5–14'],
+          ['Grande valise', '€4.50', '€5–16'],
         ],
       },
       {
         type: 'p',
-        text: 'Les prix des casiers sont donnés pour 24 heures, ou deux fois 24 heures dans la dernière ligne. Ils peuvent changer, vérifiez-les avant de vous déplacer. Certains exploitants facturent aussi à l\'heure, à partir d\'environ €2–3 la première heure : un casier peut donc revenir moins cher pour un arrêt très court, ou si plusieurs petits sacs partagent un compartiment. Chez nous, le jour du dépôt et celui du retrait comptent : pour une seule nuit, comparez les totaux.',
+        text: 'Notre prix s\'entend par bagage ; celui des casiers, par compartiment et selon sa taille. Certains exploitants ont aussi des tarifs horaires. Les prix peuvent changer.',
       },
       { type: 'h2', text: 'Quand déposer et récupérer vos bagages' },
       {
@@ -76,7 +74,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: 'Alors, que choisir ?' },
       {
         type: 'p',
-        text: 'Un casier peut suffire pour un arrêt court, pour plusieurs petits sacs qui tiennent dans un même compartiment ou si vous avez besoin d\'un accès en dehors de nos horaires. La consigne avec personnel est plus adaptée si vous avez une grande valise ou un objet encombrant comme une poussette, un vélo ou une planche de surf, si vous partez plusieurs jours, ou si vous préférez simplement confier vos bagages à quelqu\'un.',
+        text: 'La consigne avec personnel est le bon choix si vous avez une grande valise ou un objet encombrant comme une poussette, un vélo ou une planche de surf, si vous partez plusieurs jours, ou si vous préférez simplement confier vos bagages à quelqu\'un.',
       },
       {
         type: 'p',
@@ -87,7 +85,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-storage-heraklion-complete-guide': {
     title: 'Où laisser ses bagages à Héraklion ? Le guide complet',
     description:
-      'Où déposer vos bagages dans le centre d\'Héraklion, combien ça coûte, les horaires, comment réserver et dans quels cas un casier suffit.',
+      'Où déposer vos bagages dans le centre d\'Héraklion, combien ça coûte, les horaires, comment réserver et comment vos bagages sont gardés.',
     body: [
       {
         type: 'p',
@@ -159,7 +157,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: 'Casier ou consigne avec personnel ?' },
       {
         type: 'p',
-        text: 'Beaucoup de voyageurs cherchent d\'abord des casiers. Pour un arrêt court, un casier peut suffire, mais les compartiments ont des tailles fixes et fonctionnent en général en libre-service. Chez nous, une personne prend vos bagages et vous les rend. Les grandes valises, les bagages nombreux ou les formes encombrantes ne posent pas de problème. La comparaison détaillée, avec les prix, est ici : [casiers à bagages ou consigne avec personnel](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Beaucoup de voyageurs cherchent d\'abord des casiers. Les compartiments ont des tailles fixes et fonctionnent en général en libre-service. Chez nous, une personne prend vos bagages et vous les rend. Les grandes valises, les bagages nombreux ou les formes encombrantes ne posent pas de problème. La comparaison détaillée est ici : [casiers à bagages ou consigne avec personnel](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'Est-ce sûr ?' },
       {
@@ -291,7 +289,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       },
       {
         type: 'p',
-        text: 'Pour comparer avec les casiers, voyez [le prix des casiers à bagages à Héraklion](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Pour comprendre ce qui nous distingue des casiers, lisez [casiers ou consigne avec personnel](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'Comment et quand payer' },
       {

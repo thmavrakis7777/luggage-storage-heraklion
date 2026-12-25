@@ -3,9 +3,9 @@ import type { PostContent, TranslatedSlug } from '../types';
 export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-lockers-vs-staffed-storage-heraklion': {
     title: 'Bagagekluisjes in Heraklion of bemande opslag: wat kies je?',
-    metaTitle: 'Bagagekluisjes in Heraklion: prijzen en alternatief',
+    metaTitle: 'Bagagekluisjes in Heraklion of bemande opslag?',
     description:
-      'Een bagagekluisje in Heraklion kost vanaf €5 voor 24 uur. Vergelijk het met bemande bagageopslag vanaf €2.70 per dag: prijs, formaat, veiligheid en openingstijden.',
+      'Zoek je bagagekluisjes in Heraklion? Zo werkt onze bemande bagageopslag: elke maat, een afgesloten ruimte en vanaf €2.70 per dag als je online boekt.',
     body: [
       {
         type: 'p',
@@ -22,7 +22,6 @@ export const translations: Record<TranslatedSlug, PostContent> = {
           'De vakken hebben een vaste maat. Een grote koffer, meerdere tassen of een fiets past er misschien niet in.',
           'Veel kluisjes rekenen per uur of voor een vaste periode. Kijk vooraf wat langer opslaan kost.',
           'Als de code, de sleutel of de betaling niet werkt, is er misschien niemand ter plaatse om te helpen.',
-          'Verschillende kluisjesruimtes in Heraklion zijn dag en nacht open. Heb je je bagage midden in de nacht nodig, dan is dat echt een voordeel.',
         ],
       },
       { type: 'h2', text: 'Hoe onze opslag werkt' },
@@ -49,24 +48,23 @@ export const translations: Record<TranslatedSlug, PostContent> = {
         type: 'p',
         text: 'Onze prijzen zijn per stuk, per dag: €3 voor een rugzak, €4 voor een handbagagekoffer of middelgrote koffer en €5 voor een grote koffer. Online boeken geeft 10% korting, vanaf 3 dagen wordt dat 25%. De dag van afgifte en de dag van ophalen tellen allebei. Alle details met rekenvoorbeelden staan bij [de prijzen van bagageopslag in Heraklion](/journal/luggage-storage-prices-heraklion).',
       },
-      { type: 'h2', text: 'Prijzen van kluisjes in Heraklion vergeleken' },
+      { type: 'h2', text: 'Prijzen van bagageopslag en kluisjes in Heraklion' },
       {
         type: 'p',
-        text: 'In december 2026 bekeken we de prijzen die drie aanbieders van zelfbedieningskluisjes in Heraklion op hun website vermelden. Kluisjes betaal je per vak, bij ons betaal je per stuk bagage. Onze prijzen hieronder zijn inclusief de online korting van 10%, of 25% vanaf drie dagen.',
+        text: 'Voor bagage die je op dezelfde dag brengt en ophaalt, zie je hier wat je bij ons betaalt met 10% online korting, naast de prijzen voor 24 uur die drie aanbieders van kluisjes in Heraklion in december 2026 op hun website vermeldden.',
       },
       {
         type: 'table',
-        head: ['Wat je achterlaat', 'Bij ons, online geboekt', 'Kluisjes'],
+        head: ['Wat je achterlaat', 'Bij ons, online geboekt', 'Kluisjes, 24 uur'],
         rows: [
-          ['Rugzak, zelfde dag', '€2.70', '€5–12'],
-          ['Handbagagekoffer of middelgrote koffer, zelfde dag', '€3.60', '€5–14'],
-          ['Grote koffer, zelfde dag', '€4.50', '€5–16'],
-          ['Grote koffer, maandag tot en met woensdag', '€11.25', '€10–30'],
+          ['Rugzak', '€2.70', '€5–12'],
+          ['Handbagagekoffer of middelgrote koffer', '€3.60', '€5–14'],
+          ['Grote koffer', '€4.50', '€5–16'],
         ],
       },
       {
         type: 'p',
-        text: 'De prijzen van de kluisjes gelden voor 24 uur, of voor twee keer 24 uur in de laatste rij. Ze kunnen veranderen, dus controleer ze voordat je gaat. Sommige aanbieders rekenen ook per uur, vanaf ongeveer €2–3 voor het eerste uur. Een kluisje kan dus goedkoper zijn voor een heel korte stop, of als meerdere kleine tassen één vak delen. Bij ons tellen de dag van afgifte en de dag van ophalen allebei: vergelijk voor één nacht de totaalprijzen.',
+        text: 'Onze prijs is per stuk bagage; kluisjes betaal je per vak, afhankelijk van de maat. Sommige aanbieders hebben ook uurtarieven. Prijzen kunnen veranderen.',
       },
       { type: 'h2', text: 'Wanneer je kunt brengen en ophalen' },
       {
@@ -76,7 +74,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: 'Wat kies je?' },
       {
         type: 'p',
-        text: 'Een kluisje kan genoeg zijn voor een korte stop, voor meerdere kleine tassen die in één vak passen, of als je buiten onze openingstijden bij je bagage moet kunnen. Bemande opslag is handiger als je een grote koffer hebt of iets onhandigs zoals een kinderwagen, fiets of surfplank, als je je bagage meerdere dagen wilt achterlaten, of als je die gewoon liever aan een persoon geeft.',
+        text: 'Bemande opslag is de juiste keuze als je een grote koffer hebt of iets onhandigs zoals een kinderwagen, fiets of surfplank, als je je bagage meerdere dagen wilt achterlaten, of als je die gewoon liever aan een persoon geeft.',
       },
       {
         type: 'p',
@@ -87,7 +85,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-storage-heraklion-complete-guide': {
     title: 'Waar laat je je bagage in Heraklion? De complete gids',
     description:
-      'Waar je je bagage achterlaat in het centrum van Heraklion, wat het kost, de openingstijden, hoe boeken werkt en wanneer een kluisje genoeg is.',
+      'Waar je je bagage achterlaat in het centrum van Heraklion, wat het kost, de openingstijden, hoe boeken werkt en hoe we je bagage bewaren.',
     body: [
       {
         type: 'p',
@@ -159,7 +157,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: 'Kluisje of bemande opslag?' },
       {
         type: 'p',
-        text: 'Veel mensen zoeken eerst naar bagagekluisjes. Voor een korte stop kan dat genoeg zijn, maar de vakken hebben een vaste maat en zijn meestal zelfbediening. Bij ons neemt een persoon je bagage aan en geeft een persoon die ook weer terug. Grote koffers, veel tassen of onhandige vormen zijn geen probleem. De volledige vergelijking, met prijzen, lees je in [bagagekluisjes of bemande opslag](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Veel mensen zoeken eerst naar bagagekluisjes. De vakken hebben een vaste maat en zijn meestal zelfbediening. Bij ons neemt een persoon je bagage aan en geeft een persoon die ook weer terug. Grote koffers, veel tassen of onhandige vormen zijn geen probleem. De volledige vergelijking lees je in [bagagekluisjes of bemande opslag](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'Is het veilig?' },
       {
@@ -291,7 +289,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       },
       {
         type: 'p',
-        text: 'Wil je het vergelijken met kluisjes? Lees [wat bagagekluisjes in Heraklion kosten](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Wil je weten hoe wij verschillen van kluisjes? Lees [bagagekluisjes of bemande opslag](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'Hoe en wanneer je betaalt' },
       {

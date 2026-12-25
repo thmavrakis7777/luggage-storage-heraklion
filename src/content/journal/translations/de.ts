@@ -3,9 +3,9 @@ import type { PostContent, TranslatedSlug } from '../types';
 export const translations: Record<TranslatedSlug, PostContent> = {
   'luggage-lockers-vs-staffed-storage-heraklion': {
     title: 'Gepäckschließfächer in Heraklion oder Aufbewahrung mit Personal: Was passt zu Ihnen?',
-    metaTitle: 'Schließfächer Heraklion: Preise und Alternativen',
+    metaTitle: 'Schließfächer in Heraklion oder mit Personal?',
     description:
-      'Gepäckschließfächer in Heraklion kosten ab €5 für 24 Stunden. Der Vergleich mit der Aufbewahrung mit Personal ab €2.70 pro Tag: Preis, Größe, Sicherheit und Öffnungszeiten.',
+      'Sie suchen Gepäckschließfächer in Heraklion? So funktioniert unsere Aufbewahrung mit Personal: jede Gepäckgröße, abgeschlossener Raum, ab €2.70 pro Tag online.',
     body: [
       {
         type: 'p',
@@ -22,7 +22,6 @@ export const translations: Record<TranslatedSlug, PostContent> = {
           'Die Fächer haben feste Größen. Ein großer Koffer, mehrere Gepäckstücke oder ein Fahrrad passen unter Umständen nicht hinein.',
           'Viele Schließfächer werden stundenweise oder für einen festen Zeitraum berechnet. Prüfen Sie vorher, was eine längere Aufbewahrung kostet.',
           'Wenn Code, Schlüssel oder Zahlung nicht funktionieren, ist möglicherweise niemand vor Ort, der helfen kann.',
-          'Mehrere Schließfachanlagen in Heraklion sind rund um die Uhr geöffnet. Wenn Sie Ihr Gepäck mitten in der Nacht brauchen, ist das ein echter Vorteil.',
         ],
       },
       { type: 'h2', text: 'So funktioniert die Aufbewahrung bei uns' },
@@ -49,24 +48,23 @@ export const translations: Record<TranslatedSlug, PostContent> = {
         type: 'p',
         text: 'Unsere Preise gelten pro Gepäckstück und Tag: €3 für einen Rucksack, €4 für einen Kabinen- oder mittelgroßen Koffer und €5 für einen großen Koffer. Bei Online-Buchung sparen Sie 10%, ab 3 Tagen stattdessen 25%. Abgabe- und Abholtag zählen beide. Alle Einzelheiten mit Rechenbeispielen finden Sie in unserem [Überblick über die Preise der Gepäckaufbewahrung in Heraklion](/journal/luggage-storage-prices-heraklion).',
       },
-      { type: 'h2', text: 'Schließfachpreise in Heraklion im Vergleich' },
+      { type: 'h2', text: 'Preise für Aufbewahrung und Schließfächer in Heraklion' },
       {
         type: 'p',
-        text: 'Im Dezember 2026 haben wir die Preise geprüft, die drei Anbieter von Selbstbedienungs-Schließfächern in Heraklion auf ihren Websites veröffentlichen. Schließfächer werden pro Fach berechnet, wir berechnen pro Gepäckstück. Unsere Preise in der Tabelle enthalten den Online-Rabatt von 10% beziehungsweise 25% ab drei Tagen.',
+        text: 'Wenn Sie Ihr Gepäck am selben Tag abgeben und abholen, zahlen Sie bei uns mit 10% Online-Rabatt die folgenden Preise. Daneben stehen die 24-Stunden-Preise, die drei Anbieter von Schließfächern in Heraklion im Dezember 2026 auf ihren Websites veröffentlicht haben.',
       },
       {
         type: 'table',
-        head: ['Was Sie abgeben', 'Bei uns, online gebucht', 'Schließfächer'],
+        head: ['Was Sie abgeben', 'Bei uns, online gebucht', 'Schließfach, 24 Stunden'],
         rows: [
-          ['Rucksack, am selben Tag', '€2.70', '€5–12'],
-          ['Kabinen- oder mittelgroßer Koffer, am selben Tag', '€3.60', '€5–14'],
-          ['Großer Koffer, am selben Tag', '€4.50', '€5–16'],
-          ['Großer Koffer, Montag bis Mittwoch', '€11.25', '€10–30'],
+          ['Rucksack', '€2.70', '€5–12'],
+          ['Kabinen- oder mittelgroßer Koffer', '€3.60', '€5–14'],
+          ['Großer Koffer', '€4.50', '€5–16'],
         ],
       },
       {
         type: 'p',
-        text: 'Die Schließfachpreise gelten für 24 Stunden, in der letzten Zeile für zweimal 24 Stunden. Sie können sich ändern, prüfen Sie sie also vorher. Einige Anbieter rechnen auch stundenweise ab, ab etwa €2–3 für die erste Stunde. Für einen sehr kurzen Stopp oder wenn sich mehrere kleine Taschen ein Fach teilen, kann ein Schließfach deshalb günstiger sein. Bei uns zählen Abgabe- und Abholtag, vergleichen Sie für eine einzelne Nacht also die Gesamtpreise.',
+        text: 'Unser Preis gilt pro Gepäckstück, Schließfachpreise gelten pro Fach und hängen von dessen Größe ab. Einige Anbieter haben auch Stundentarife. Preise können sich ändern.',
       },
       { type: 'h2', text: 'Wann Sie abgeben und abholen können' },
       {
@@ -76,7 +74,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: 'Was sollten Sie wählen?' },
       {
         type: 'p',
-        text: 'Ein Schließfach kann für einen kurzen Stopp genügen, für mehrere kleine Taschen in einem Fach oder wenn Sie außerhalb unserer Öffnungszeiten Zugang brauchen. Die Aufbewahrung mit Personal ist sinnvoller, wenn Sie einen großen Koffer oder etwas Sperriges wie einen Kinderwagen, ein Fahrrad oder ein Surfbrett dabeihaben, Ihr Gepäck mehrere Tage abgeben möchten oder es einfach lieber einem Menschen anvertrauen.',
+        text: 'Die Aufbewahrung mit Personal ist die richtige Wahl, wenn Sie einen großen Koffer oder etwas Sperriges wie einen Kinderwagen, ein Fahrrad oder ein Surfbrett dabeihaben, Ihr Gepäck mehrere Tage abgeben möchten oder es einfach lieber einem Menschen anvertrauen.',
       },
       {
         type: 'p',
@@ -88,7 +86,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
     title: 'Wohin mit dem Gepäck in Heraklion? Der komplette Ratgeber',
     metaTitle: 'Wohin mit dem Gepäck in Heraklion? Der Ratgeber',
     description:
-      'Wo Sie Ihr Gepäck im Zentrum von Heraklion abgeben, was es kostet, wann geöffnet ist, wie die Buchung funktioniert und wann sich ein Schließfach lohnt.',
+      'Wo Sie Ihr Gepäck im Zentrum von Heraklion abgeben, was es kostet, wann geöffnet ist, wie die Buchung funktioniert und wie Ihr Gepäck verwahrt wird.',
     body: [
       {
         type: 'p',
@@ -160,7 +158,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       { type: 'h2', text: 'Schließfach oder Aufbewahrung mit Personal?' },
       {
         type: 'p',
-        text: 'Viele suchen zuerst nach Gepäckschließfächern. Für einen kurzen Stopp kann ein Schließfach genügen, die Fächer haben aber feste Größen und funktionieren meist in Selbstbedienung. Bei uns nimmt eine Person Ihr Gepäck entgegen und gibt es Ihnen auch wieder zurück. Große Koffer, mehrere Gepäckstücke oder sperrige Formen sind kein Problem. Einen ausführlichen Vergleich mit Preisen finden Sie unter [Schließfächer oder Aufbewahrung mit Personal](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Viele suchen zuerst nach Gepäckschließfächern. Die Fächer haben feste Größen und funktionieren meist in Selbstbedienung. Bei uns nimmt eine Person Ihr Gepäck entgegen und gibt es Ihnen auch wieder zurück. Große Koffer, mehrere Gepäckstücke oder sperrige Formen sind kein Problem. Einen ausführlichen Vergleich finden Sie unter [Schließfächer oder Aufbewahrung mit Personal](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'Ist es sicher?' },
       {
@@ -292,7 +290,7 @@ export const translations: Record<TranslatedSlug, PostContent> = {
       },
       {
         type: 'p',
-        text: 'Wie das im Vergleich zu Schließfächern aussieht, lesen Sie unter [Gepäckschließfächer in Heraklion](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
+        text: 'Wie sich unsere Aufbewahrung von Schließfächern unterscheidet, lesen Sie unter [Schließfach oder Aufbewahrung mit Personal](/journal/luggage-lockers-vs-staffed-storage-heraklion).',
       },
       { type: 'h2', text: 'Wie und wann Sie zahlen' },
       {
