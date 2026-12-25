@@ -32,6 +32,10 @@ export const post: JournalPost = {
             'Heraklion Airport — around 6.5 km away',
           ],
         },
+        {
+          type: 'p',
+          text: 'If you are looking for left luggage in Heraklion, that is exactly what we do: you leave your bags with our staff and collect them later the same day, or days later.',
+        },
         { type: 'h2', text: 'What you can store' },
         {
           type: 'p',
