@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Luggage Storage Heraklion City Center | 10% Off Online",
-    "description": "Secure luggage storage in the heart of Heraklion, Crete. Any bag size, flexible hours, friendly family business. Book online in 30 seconds and get 10% off."
+    "title": "Luggage Storage Heraklion City Center | From €2.70 Online",
+    "description": "Backpacks from €2.70, large suitcases €4.50 per day when you book online. Staffed, locked room with CCTV, 1 min from the airport bus. Pay at the store."
   },
   "nav": {
     "home": "Home",
@@ -25,8 +25,8 @@
     "ctaSecondary": "Find Us"
   },
   "walkIn": {
-    "title": "Walk-ins Welcome — No Reservation Required",
-    "subtitle": "Book online anytime for 10% off (25% when you leave your luggage for 3+ days). Advance booking required Mon, Wed & Sat after 15:00, and all day Sunday."
+    "title": "Walk-ins Welcome at Most Times",
+    "subtitle": "Please book ahead for Mon, Wed & Sat after 15:00 and all day Sunday. Booking online also saves you 10% (25% when you leave your luggage for 3+ days)."
   },
   "benefits": {
     "price": "From €3 / Day",
@@ -85,11 +85,11 @@
     "items": {
       "secure": {
         "title": "Secure Storage",
-        "description": "Your luggage is kept safe with us for as long as you need."
+        "description": "Every bag is tagged and you get a receipt. Our staff keep it in a locked room with CCTV."
       },
       "flexible": {
         "title": "Flexible Service",
-        "description": "Drop off and pick up your bags at times that suit your schedule."
+        "description": "Open every day, until 21:00 on weekdays and 20:00 at weekends. Leave your bags for a few hours, overnight or for weeks."
       },
       "family": {
         "title": "Friendly Family Business",

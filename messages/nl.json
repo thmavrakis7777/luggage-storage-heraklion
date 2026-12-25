@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Bagageopslag Heraklion Centrum | 10% Korting Online",
-    "description": "Veilige bagageopslag in het centrum van Heraklion. Elke koffergrootte, flexibele tijden, familiebedrijf. Boek online in 30 seconden met 10% korting."
+    "title": "Bagageopslag Heraklion Centrum | Vanaf €2,70 Online",
+    "description": "Rugzak vanaf €2,70, grote koffer €4,50 per dag als je online boekt. Met personeel, afgesloten ruimte met camera's, 1 min van de bus naar de luchthaven."
   },
   "nav": {
     "home": "Home",
@@ -25,8 +25,8 @@
     "ctaSecondary": "Vind Ons"
   },
   "walkIn": {
-    "title": "Loop Gerust Binnen — Geen Reservering Nodig",
-    "subtitle": "Boek online op elk moment voor 10% korting (25% als je je bagage 3+ dagen achterlaat). Vooraf boeken verplicht op ma, wo & za na 15:00 uur, en de hele zondag."
+    "title": "Meestal Kun Je Zo Binnenlopen",
+    "subtitle": "Boek graag vooraf voor ma, wo & za na 15:00 uur, en de hele zondag. Online bespaar je ook 10% (25% als je je bagage 3+ dagen achterlaat)."
   },
   "benefits": {
     "price": "Vanaf €3 / Dag",
@@ -85,11 +85,11 @@
     "items": {
       "secure": {
         "title": "Veilige Opslag",
-        "description": "Je bagage wordt bij ons veilig bewaard, zo lang als je nodig hebt."
+        "description": "Elk stuk bagage krijgt een label en jij krijgt een bon. Ons personeel bewaart het in een afgesloten ruimte met camerabewaking."
       },
       "flexible": {
         "title": "Flexibele Service",
-        "description": "Breng en haal je bagage op momenten die jou uitkomen."
+        "description": "Elke dag open, doordeweeks tot 21:00 uur en in het weekend tot 20:00 uur. Voor een paar uur, een nacht of weken."
       },
       "family": {
         "title": "Vriendelijk Familiebedrijf",

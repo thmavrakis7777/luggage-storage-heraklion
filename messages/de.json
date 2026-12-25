@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Gepäckaufbewahrung Heraklion Zentrum | 10% Online-Rabatt",
-    "description": "Sichere Gepäckaufbewahrung im Zentrum von Heraklion. Jede Gepäckgröße, flexible Zeiten, Familienbetrieb. In 30 Sekunden online buchen und 10% sparen."
+    "title": "Gepäckaufbewahrung Heraklion Zentrum | Ab 2,70 € Online",
+    "description": "Rucksack ab 2,70 €, großer Koffer 4,50 € pro Tag bei Online-Buchung. Mit Personal, abgeschlossener Raum mit Kameras, 1 Min. vom Flughafenbus."
   },
   "nav": {
     "home": "Startseite",
@@ -25,8 +25,8 @@
     "ctaSecondary": "So Finden Sie Uns"
   },
   "walkIn": {
-    "title": "Spontanbesuche Willkommen — Keine Reservierung Nötig",
-    "subtitle": "Buchen Sie jederzeit online für 10% Rabatt (25% ab 3 Tagen Aufbewahrung). Vorausbuchung erforderlich Mo, Mi & Sa nach 15:00 Uhr sowie sonntags ganztägig."
+    "title": "Meist Auch Ohne Reservierung Möglich",
+    "subtitle": "Bitte buchen Sie im Voraus für Mo, Mi & Sa nach 15:00 Uhr sowie sonntags ganztägig. Online sparen Sie außerdem 10% (25% ab 3 Tagen Aufbewahrung)."
   },
   "benefits": {
     "price": "Ab €3 / Tag",
@@ -85,11 +85,11 @@
     "items": {
       "secure": {
         "title": "Sichere Aufbewahrung",
-        "description": "Ihr Gepäck wird bei uns sicher aufbewahrt, so lange Sie möchten."
+        "description": "Jedes Gepäckstück bekommt ein Etikett, Sie erhalten eine Quittung. Unser Personal verwahrt es in einem abgeschlossenen, videoüberwachten Raum."
       },
       "flexible": {
         "title": "Flexibler Service",
-        "description": "Geben Sie Ihr Gepäck ab und holen Sie es ab, wann es Ihnen passt."
+        "description": "Täglich geöffnet, unter der Woche bis 21:00 Uhr, am Wochenende bis 20:00 Uhr. Für ein paar Stunden, über Nacht oder für Wochen."
       },
       "family": {
         "title": "Freundlicher Familienbetrieb",
