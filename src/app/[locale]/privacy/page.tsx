@@ -3,13 +3,13 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { siteUrl, business } from '@/lib/site';
 import { GA_MEASUREMENT_ID } from '@/lib/analytics';
-import { isJournalLocale, journalLanguageAlternates, JOURNAL_LOCALES } from '@/content/journal';
+import { isSourceLocale, journalLanguageAlternates, SOURCE_LOCALES } from '@/content/journal';
 import { privacy, PRIVACY_UPDATED } from '@/content/privacy';
 import { Prose } from '@/components/ui/Prose';
 
-// Written in the journal's two languages; the other five link to English.
+// Written in English and Greek; the other five link to English.
 export function generateStaticParams() {
-  return JOURNAL_LOCALES.map((locale) => ({ locale }));
+  return SOURCE_LOCALES.map((locale) => ({ locale }));
 }
 
 export const dynamicParams = false;
@@ -19,7 +19,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   const { locale } = await params;
-  if (!isJournalLocale(locale)) return {};
+  if (!isSourceLocale(locale)) return {};
 
   const { title, description } = privacy[locale];
   const url = `${siteUrl}/${locale}/privacy`;
@@ -42,7 +42,7 @@ export async function generateMetadata(
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  if (!isJournalLocale(locale)) notFound();
+  if (!isSourceLocale(locale)) notFound();
 
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'journal' });

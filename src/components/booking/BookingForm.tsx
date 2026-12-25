@@ -26,7 +26,7 @@ import {
 import { normalizePhone, PHONE_PATTERN } from '@/lib/phone';
 import { trackBookingStarted, trackBookingCompleted } from '@/lib/analytics';
 import type { Locale } from '@/i18n/config';
-import { isJournalLocale } from '@/content/journal/types';
+import { isSourceLocale } from '@/content/journal/types';
 
 const inputClass =
   'w-full h-14.5 pl-12 pr-4 py-4 bg-paper-50 border border-ink-200 focus:border-ink-500 focus:outline-none transition-colors text-ink-900 placeholder:text-ink-400';
@@ -427,7 +427,7 @@ export function BookingForm() {
             // The policy is written in EN/EL; the other languages get English.
             <Link
               href="/privacy"
-              locale={isJournalLocale(locale) ? locale : 'en'}
+              locale={isSourceLocale(locale) ? locale : 'en'}
               className="underline underline-offset-2 hover:text-ink-900"
             >
               {chunks}

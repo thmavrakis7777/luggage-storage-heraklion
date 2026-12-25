@@ -1,27 +1,27 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { locales } from '@/i18n/config';
 import { siteUrl, business } from '@/lib/site';
 import {
   getAllPosts,
   getPost,
   getRelatedPosts,
-  isJournalLocale,
   journalLanguageAlternates,
   lastModified,
   readingMinutes,
-  JOURNAL_AUTHOR,
-  JOURNAL_LOCALES,
+  journalAuthor,
 } from '@/content/journal';
 import { Prose } from '@/components/ui/Prose';
 
-/** Both params are generated here so the journal's 2 languages don't get
- * crossed with the site's other 5 — with dynamicParams off, that also makes
- * /de/journal/<slug> a 404 rather than a thin English-fallback page. */
+/** Both params are generated here so each post only exists in the languages it
+ * is written in — with dynamicParams off, an untranslated /de/journal/<slug>
+ * is a 404 rather than a thin English-fallback page. */
 export function generateStaticParams() {
-  return JOURNAL_LOCALES.flatMap((locale) =>
-    getAllPosts().map((post) => ({ locale, slug: post.slug }))
+  return locales.flatMap((locale) =>
+    getAllPosts(locale).map((post) => ({ locale, slug: post.slug }))
   );
 }
 
@@ -36,10 +36,10 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = getPost(slug);
-  if (!post || !isJournalLocale(locale)) return {};
+  const post = hasLocale(locales, locale) ? getPost(slug, locale) : undefined;
+  if (!post) return {};
 
-  const content = post.content[locale];
+  const { content } = post;
   const url = `${siteUrl}/${locale}/journal/${slug}`;
 
   return {
@@ -71,18 +71,18 @@ export default async function JournalPostPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  if (!isJournalLocale(locale)) notFound();
+  if (!hasLocale(locales, locale)) notFound();
 
-  const post = getPost(slug);
+  const post = getPost(slug, locale);
   if (!post) notFound();
 
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'journal' });
   const tNav = await getTranslations({ locale, namespace: 'nav' });
 
-  const content = post.content[locale];
+  const { content } = post;
   const url = `${siteUrl}/${locale}/journal/${slug}`;
-  const related = getRelatedPosts(slug);
+  const related = getRelatedPosts(slug, locale);
 
   const formatDate = (date: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
@@ -103,7 +103,7 @@ export default async function JournalPostPage({
         url,
         author: {
           '@type': 'Person',
-          name: JOURNAL_AUTHOR[locale],
+          name: journalAuthor(locale),
           worksFor: { '@type': 'Organization', name: business.name, url: `${siteUrl}/${locale}` },
         },
         publisher: {
@@ -148,7 +148,7 @@ export default async function JournalPostPage({
         <article>
           <header>
             <p className="text-xs font-medium tracking-wider text-ink-400 uppercase">
-              {t('byline', { name: JOURNAL_AUTHOR[locale] })}
+              {t('byline', { name: journalAuthor(locale) })}
               {' · '}
               <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
               {post.updatedAt && (
@@ -192,10 +192,10 @@ export default async function JournalPostPage({
                   className="group block py-5"
                 >
                   <h3 className="text-lg font-serif font-normal text-ink-900 group-hover:text-brand-900 transition-colors">
-                    {other.content[locale].title}
+                    {other.content.title}
                   </h3>
                   <p className="mt-1 text-sm text-ink-500 leading-relaxed">
-                    {other.content[locale].description}
+                    {other.content.description}
                   </p>
                 </Link>
               ))}

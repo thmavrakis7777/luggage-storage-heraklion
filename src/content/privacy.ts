@@ -1,5 +1,5 @@
 import { business } from '@/lib/site';
-import type { Block, JournalLocale } from '@/content/journal/types';
+import type { Block, SourceLocale } from '@/content/journal/types';
 
 /** Bump when the policy text changes; shown on the page and in the sitemap. */
 export const PRIVACY_UPDATED = '2026-09-27';
@@ -20,7 +20,7 @@ interface PrivacyContent {
  * in-memory rate limiter, next-intl's NEXT_LOCALE cookie, GA4 behind the
  * cookie banner (src/lib/consent.ts) and the tap-to-load map. Update it when any of those change.
  */
-export const privacy: Record<JournalLocale, PrivacyContent> = {
+export const privacy: Record<SourceLocale, PrivacyContent> = {
   en: {
     title: 'Privacy Policy',
     description:

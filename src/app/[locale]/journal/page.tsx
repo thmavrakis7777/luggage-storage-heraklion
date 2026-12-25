@@ -1,11 +1,12 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { locales } from '@/i18n/config';
 import { siteUrl, business } from '@/lib/site';
 import {
   getAllPosts,
-  isJournalLocale,
   journalLanguageAlternates,
   lastModified,
   readingMinutes,
@@ -20,8 +21,6 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   const { locale } = await params;
-  if (!isJournalLocale(locale)) return {};
-
   const t = await getTranslations({ locale, namespace: 'journal' });
   const url = `${siteUrl}/${locale}/journal`;
 
@@ -52,12 +51,12 @@ export default async function JournalPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (!isJournalLocale(locale)) notFound();
+  if (!hasLocale(locales, locale)) notFound();
 
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'journal' });
   const tNav = await getTranslations({ locale, namespace: 'nav' });
-  const posts = getAllPosts();
+  const posts = getAllPosts(locale);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -68,8 +67,8 @@ export default async function JournalPage({
     inLanguage: locale,
     blogPost: posts.map((post) => ({
       '@type': 'BlogPosting',
-      headline: post.content[locale].title,
-      description: post.content[locale].description,
+      headline: post.content.title,
+      description: post.content.description,
       datePublished: post.publishedAt,
       dateModified: lastModified(post),
       url: `${siteUrl}/${locale}/journal/${post.slug}`,
@@ -91,7 +90,7 @@ export default async function JournalPage({
 
         <div className="divide-y divide-ink-100 border-t border-b border-ink-100">
           {posts.map((post) => {
-            const content = post.content[locale];
+            const content = post.content;
             return (
               <article key={post.slug} className="py-8">
                 <Link href={`/journal/${post.slug}`} className="group block">

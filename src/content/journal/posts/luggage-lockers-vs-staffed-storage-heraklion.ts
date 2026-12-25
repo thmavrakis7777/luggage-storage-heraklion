@@ -3,13 +3,13 @@ import type { JournalPost } from '../types';
 export const post: JournalPost = {
   slug: 'luggage-lockers-vs-staffed-storage-heraklion',
   publishedAt: '2026-09-24',
-  updatedAt: '2026-10-30',
+  updatedAt: '2026-12-25',
   content: {
     en: {
       title: 'Luggage Lockers in Heraklion vs Staffed Storage: Which Should You Choose?',
       metaTitle: 'Luggage Lockers in Heraklion vs Staffed Storage',
       description:
-        'Looking for luggage lockers in Heraklion? How self-service lockers compare with staffed luggage storage on bag size, security, price and opening hours — and when each one makes sense.',
+        'Looking for luggage lockers in Heraklion? See how our staffed storage works instead: any bag size, a locked room with CCTV, from €2.70 a day online.',
       body: [
         {
           type: 'p',
@@ -26,7 +26,6 @@ export const post: JournalPost = {
             'Compartments come in fixed sizes, so a large suitcase, several bags at once or a bike may simply not fit.',
             'Many lockers charge by the hour or for a fixed period, so check how leaving your bags longer is priced before you commit.',
             'If a code, key or payment fails, there may be no one on site to help.',
-            'Lockers inside a station or shopping centre are usually only reachable while that building is open.',
           ],
         },
         { type: 'h2', text: 'How staffed storage works with us' },
@@ -53,6 +52,24 @@ export const post: JournalPost = {
           type: 'p',
           text: 'Our prices are per bag, per day: €3 for a backpack, €4 for a cabin or medium suitcase and €5 for a large suitcase. Booking online takes 10% off, and leaving your luggage for 3 days or more gets 25% off instead. The drop-off and pick-up days both count. There is a full breakdown with worked examples in [our guide to luggage storage prices in Heraklion](/journal/luggage-storage-prices-heraklion).',
         },
+        { type: 'h2', text: 'Luggage storage and locker prices in Heraklion' },
+        {
+          type: 'p',
+          text: 'For bags dropped off and collected on the same day, this is what you pay with us, with the 10% online discount, next to the 24-hour prices that three self-service locker operators in Heraklion published on their websites in December 2026.',
+        },
+        {
+          type: 'table',
+          head: ['What you leave', 'With us, booked online', 'Lockers, 24 hours'],
+          rows: [
+            ['Backpack', '€2.70', '€5–12'],
+            ['Cabin or medium suitcase', '€3.60', '€5–14'],
+            ['Large suitcase', '€4.50', '€5–16'],
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Our price is per bag; locker prices are per compartment and depend on its size. Some operators also have hourly rates. Prices can change.',
+        },
         { type: 'h2', text: 'When you can drop off and collect' },
         {
           type: 'p',
@@ -61,7 +78,7 @@ export const post: JournalPost = {
         { type: 'h2', text: 'Which one should you choose?' },
         {
           type: 'p',
-          text: 'A locker can be fine for one small bag and a short stop, if there happens to be one where you need it. Staffed storage makes more sense when you are carrying a large suitcase or several bags, have something awkward like a pram, a bike or a surfboard, need to leave luggage overnight or for several days, or would simply rather hand your bags to a person and get them back from one.',
+          text: 'Staffed storage is the right choice when you are carrying a large suitcase or several bags, have something awkward like a pram, a bike or a surfboard, need to leave luggage overnight or for several days, or would simply rather hand your bags to a person and get them back from one.',
         },
         {
           type: 'p',
@@ -71,8 +88,9 @@ export const post: JournalPost = {
     },
     el: {
       title: 'Θυρίδες Αποσκευών στο Ηράκλειο ή Φύλαξη με Προσωπικό: Τι να Διαλέξετε;',
+      metaTitle: 'Θυρίδες Αποσκευών Ηράκλειο ή με Προσωπικό;',
       description:
-        'Ψάχνετε θυρίδες αποσκευών στο Ηράκλειο; Πώς συγκρίνονται οι θυρίδες αυτοεξυπηρέτησης με τη φύλαξη αποσκευών με προσωπικό σε μέγεθος, ασφάλεια, τιμή και ωράριο — και πότε ταιριάζει το καθένα.',
+        'Ψάχνετε θυρίδες αποσκευών στο Ηράκλειο; Δείτε πώς λειτουργεί η φύλαξη με προσωπικό: κάθε μέγεθος, κλειδωμένος χώρος με κάμερες, από €2.70 την ημέρα online.',
       body: [
         {
           type: 'p',
@@ -89,7 +107,6 @@ export const post: JournalPost = {
             'Οι θέσεις έχουν σταθερά μεγέθη, οπότε μια μεγάλη βαλίτσα, πολλές αποσκευές μαζί ή ένα ποδήλατο μπορεί απλώς να μη χωράνε.',
             'Πολλές θυρίδες χρεώνουν με την ώρα ή για συγκεκριμένο διάστημα, οπότε ελέγξτε πώς χρεώνεται μια μεγαλύτερη διάρκεια πριν δεσμευτείτε.',
             'Αν κάτι πάει στραβά με τον κωδικό, το κλειδί ή την πληρωμή, μπορεί να μην υπάρχει κανείς εκεί να βοηθήσει.',
-            'Οι θυρίδες μέσα σε σταθμούς ή εμπορικά κέντρα είναι συνήθως προσβάσιμες μόνο όσο είναι ανοιχτό το κτίριο.',
           ],
         },
         { type: 'h2', text: 'Πώς λειτουργεί η φύλαξη με προσωπικό σε εμάς' },
@@ -116,6 +133,24 @@ export const post: JournalPost = {
           type: 'p',
           text: 'Οι τιμές μας είναι ανά αποσκευή, ανά ημέρα: €3 για σακίδιο, €4 για βαλίτσα καμπίνας ή μεσαία και €5 για μεγάλη βαλίτσα. Με online κράτηση έχετε 10% έκπτωση, και για 3 ή περισσότερες ημέρες 25% έκπτωση αντί γι’ αυτή. Χρεώνονται και η ημέρα παράδοσης και η ημέρα παραλαβής. Αναλυτικά, με παραδείγματα, στον [οδηγό μας για τις τιμές φύλαξης αποσκευών στο Ηράκλειο](/journal/luggage-storage-prices-heraklion).',
         },
+        { type: 'h2', text: 'Τιμές φύλαξης και θυρίδων στο Ηράκλειο' },
+        {
+          type: 'p',
+          text: 'Για αποσκευές που αφήνετε και παραλαμβάνετε την ίδια μέρα, δείτε πόσο πληρώνετε σε εμάς, με την online έκπτωση 10%, δίπλα στις τιμές 24ώρου που δημοσίευαν στις ιστοσελίδες τους τρεις επιχειρήσεις με θυρίδες στο Ηράκλειο τον Δεκέμβριο του 2026.',
+        },
+        {
+          type: 'table',
+          head: ['Τι αφήνετε', 'Σε εμάς, με online κράτηση', 'Θυρίδες, 24 ώρες'],
+          rows: [
+            ['Σακίδιο', '€2.70', '€5–12'],
+            ['Βαλίτσα καμπίνας ή μεσαία', '€3.60', '€5–14'],
+            ['Μεγάλη βαλίτσα', '€4.50', '€5–16'],
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Η δική μας τιμή είναι ανά αποσκευή· οι τιμές των θυρίδων είναι ανά θέση και εξαρτώνται από το μέγεθός της. Κάποιες επιχειρήσεις έχουν και χρέωση με την ώρα. Οι τιμές μπορεί να αλλάξουν.',
+        },
         { type: 'h2', text: 'Πότε μπορείτε να αφήσετε και να παραλάβετε' },
         {
           type: 'p',
@@ -124,7 +159,7 @@ export const post: JournalPost = {
         { type: 'h2', text: 'Τι να διαλέξετε;' },
         {
           type: 'p',
-          text: 'Μια θυρίδα μπορεί να αρκεί για μία μικρή τσάντα και μια σύντομη στάση, αν τύχει να υπάρχει εκεί που τη χρειάζεστε. Η φύλαξη με προσωπικό είναι πιο λογική όταν έχετε μεγάλη βαλίτσα ή πολλές αποσκευές, κάτι άβολο όπως καρότσι μωρού, ποδήλατο ή σανίδα surf, θέλετε να αφήσετε αποσκευές για ένα βράδυ ή για αρκετές μέρες, ή απλώς προτιμάτε να δώσετε τις αποσκευές σας σε άνθρωπο και να τις πάρετε πίσω από άνθρωπο.',
+          text: 'Η φύλαξη με προσωπικό είναι η σωστή επιλογή όταν έχετε μεγάλη βαλίτσα ή πολλές αποσκευές, κάτι άβολο όπως καρότσι μωρού, ποδήλατο ή σανίδα surf, θέλετε να αφήσετε αποσκευές για ένα βράδυ ή για αρκετές μέρες, ή απλώς προτιμάτε να δώσετε τις αποσκευές σας σε άνθρωπο και να τις πάρετε πίσω από άνθρωπο.',
         },
         {
           type: 'p',
