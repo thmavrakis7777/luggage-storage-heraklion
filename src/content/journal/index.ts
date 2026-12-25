@@ -1,5 +1,11 @@
-import type { JournalPost } from './types';
-import { blockTexts, JOURNAL_LOCALES, splitLinks } from './types';
+import { locales, type Locale } from '@/i18n/config';
+import type { JournalPost, LocalizedPost, PostContent, TranslatedSlug } from './types';
+import { blockTexts, isSourceLocale, isTranslatedSlug, localesForPath, splitLinks } from './types';
+import { translations as de } from './translations/de';
+import { translations as es } from './translations/es';
+import { translations as fr } from './translations/fr';
+import { translations as it } from './translations/it';
+import { translations as nl } from './translations/nl';
 import { siteUrl } from '@/lib/site';
 import { post as safety } from './posts/is-luggage-storage-safe-in-heraklion';
 import { post as speed } from './posts/drop-off-your-bags-in-under-a-minute';
@@ -36,40 +42,63 @@ const posts: JournalPost[] = [
   heraklion,
 ];
 
-// A link to a page that doesn't exist fails the build instead of shipping.
-const SITE_PATHS = ['/', '/book', '/journal', ...posts.map((post) => `/journal/${post.slug}`)];
-for (const post of posts) {
-  for (const locale of JOURNAL_LOCALES) {
-    for (const part of post.content[locale].body.flatMap(blockTexts).flatMap(splitLinks)) {
+const translations: Record<string, Record<TranslatedSlug, PostContent>> = { de, es, fr, it, nl };
+
+/** When the translations went live, and when their copy last changed (leave
+ * undefined until it does). The translated pages have their own dates: an
+ * edit to the EN/EL text alone does not change them. */
+const TRANSLATIONS_PUBLISHED = '2026-12-25';
+const TRANSLATIONS_UPDATED: string | undefined = undefined;
+
+function localize(post: JournalPost, locale: Locale): LocalizedPost | undefined {
+  if (isSourceLocale(locale)) return { ...post, content: post.content[locale] };
+  if (!isTranslatedSlug(post.slug)) return undefined;
+  return {
+    slug: post.slug,
+    publishedAt: TRANSLATIONS_PUBLISHED,
+    updatedAt: TRANSLATIONS_UPDATED,
+    content: translations[locale][post.slug],
+  };
+}
+
+/** The posts written in this language, in listing order. */
+export function getAllPosts(locale: Locale): LocalizedPost[] {
+  return posts.map((post) => localize(post, locale)).filter((post): post is LocalizedPost => !!post);
+}
+
+export function getPost(slug: string, locale: Locale): LocalizedPost | undefined {
+  return getAllPosts(locale).find((post) => post.slug === slug);
+}
+
+// A link to a page that doesn't exist in that language fails the build
+// instead of shipping.
+for (const locale of locales) {
+  const localePosts = getAllPosts(locale);
+  const sitePaths = ['/', '/book', '/journal', ...localePosts.map((post) => `/journal/${post.slug}`)];
+  for (const post of localePosts) {
+    for (const part of post.content.body.flatMap(blockTexts).flatMap(splitLinks)) {
       if (typeof part === 'string') continue;
-      const ok = part.href.startsWith('/') ? SITE_PATHS.includes(part.href) : part.href.startsWith('https://');
+      const ok = part.href.startsWith('/') ? sitePaths.includes(part.href) : part.href.startsWith('https://');
       if (!ok) throw new Error(`Journal post "${post.slug}" (${locale}) links to ${part.href}`);
     }
   }
 }
 
-export function getAllPosts(): JournalPost[] {
-  return posts;
-}
-
-export function getPost(slug: string): JournalPost | undefined {
-  return posts.find((post) => post.slug === slug);
-}
-
 /** The other posts, for the "keep reading" links at the end of an article —
  * internal linking is most of what makes a small journal like this worth
  * publishing at all. */
-export function getRelatedPosts(slug: string, count = 3): JournalPost[] {
-  const index = posts.findIndex((post) => post.slug === slug);
-  if (index === -1) return posts.slice(0, count);
-  return [...posts.slice(index + 1), ...posts.slice(0, index)].slice(0, count);
+export function getRelatedPosts(slug: string, locale: Locale, count = 3): LocalizedPost[] {
+  const all = getAllPosts(locale);
+  const index = all.findIndex((post) => post.slug === slug);
+  if (index === -1) return all.slice(0, count);
+  return [...all.slice(index + 1), ...all.slice(0, index)].slice(0, count);
 }
 
-/** hreflang map for a journal path. Only the languages the journal is
+/** hreflang map for a journal or privacy path. Only the languages the page is
  * actually written in appear — pointing hreflang at locales that 404 would
  * be worse than omitting them. */
 export function journalLanguageAlternates(path: string): Record<string, string> {
-  return Object.fromEntries(JOURNAL_LOCALES.map((locale) => [locale, `${siteUrl}/${locale}${path}`]));
+  return Object.fromEntries(localesForPath(path).map((locale) => [locale, `${siteUrl}/${locale}${path}`]));
 }
 
 export * from './types';

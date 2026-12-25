@@ -43,14 +43,14 @@ Prices and hours are enforced in the database **and** repeated in the code and t
 - [ ] **Database — what customers are actually charged.** In the Supabase SQL editor, edit `create_booking`: the `v_price_per_day` case (`backpack` 3.00, `cabin` 4.00, `large` 5.00) and the discount line `case when v_storage_days >= 3 then 25 else 10 end`.
 - [ ] **`src/lib/pricing.ts`** — `PRICE_PER_DAY_CENTS` (in cents), `STANDARD_DISCOUNT_PERCENTAGE`, `LONG_STAY_DISCOUNT_PERCENTAGE`, `LONG_STAY_MIN_DAYS`. Drives the booking form's price summary, the Telegram message and the prices in the structured data.
 - [ ] **`messages/*.json`, all 7 languages** — the `pricing.*.price` amounts, `benefits.price`, and every mention of the 10% / 25% / 3-day discount (`meta.title`, `meta.description`, `hero.ctaPrimary`, `walkIn.subtitle`, `benefits.discount`, `benefits.longStay`, `pricing.discountNote`, `pricing.cta`, `faq.items.discount.answer`, `faq.items.longStay.answer`, `finalCta.subtitle`, `journal.ctaText`). Find them with `grep -n "€\|%" messages/*.json`.
-- [ ] **`src/content/journal/posts/*.ts`** — the articles quote prices and discounts in EN and EL. Find them with `grep -rln "€\|%" src/content/journal/posts`.
+- [ ] **`src/content/journal/`** — the articles quote prices and discounts, in EN and EL (`posts/`) and in the other five languages (`translations/`). Find them with `grep -rln "€\|%" src/content/journal`.
 
 ### Opening hours
 
 - [ ] **Database.** In the Supabase SQL editor, edit `is_within_opening_hours` (the per-weekday `case`). `create_booking` calls it and has a comment repeating the hours.
 - [ ] **`src/lib/hours.ts`** — `OPENING_HOURS` (booking time slots), `OPENING_HOURS_DISPLAY` (Location section), `OPENING_HOURS_SCHEMA` (structured data) and the comment at the top. For the by-appointment rule: `ADVANCE_BOOKING_CUTOFF` and `ADVANCE_BOOKING_AFTERNOON_DAYS`.
 - [ ] **`messages/*.json`, all 7 languages** — `walkIn.subtitle` and `hours.advanceBookingNote` spell out the by-appointment times (French writes `15h00`).
-- [ ] **`src/content/journal/posts/*.ts`** — most articles quote the hours. Find them with `grep -rln "21:00\|20:00" src/content/journal/posts`.
+- [ ] **`src/content/journal/`** — most articles quote the hours, in `posts/` and `translations/`. Find them with `grep -rln "21:00\|20:00\|21h00" src/content/journal`.
 
 ### After either change
 

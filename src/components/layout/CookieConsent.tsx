@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import type { Locale } from '@/i18n/config';
 import { GA_MEASUREMENT_ID } from '@/lib/analytics';
-import { isJournalLocale } from '@/content/journal/types';
+import { isSourceLocale } from '@/content/journal/types';
 import { CookieBanner } from './CookieBanner';
 
 /** Server side of the cookie banner: resolves its text here so the client
@@ -22,7 +22,7 @@ export function CookieConsent() {
       reject={t('reject')}
       privacy={tFooter('privacy')}
       // The policy is written in EN/EL; the other languages get English.
-      privacyLocale={isJournalLocale(locale) ? (locale as Locale) : 'en'}
+      privacyLocale={isSourceLocale(locale) ? (locale as Locale) : 'en'}
     />
   );
 }

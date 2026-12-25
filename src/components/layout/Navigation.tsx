@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { Bars3Icon, XMarkIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 import { locales, localeNames, type Locale } from '@/i18n/config';
-import { isJournalLocale } from '@/content/journal/types';
+import { localesForPath } from '@/content/journal/types';
 import { useParams } from 'next/navigation';
 import { Logo } from '@/components/ui/Logo';
 
@@ -67,13 +67,11 @@ export function Navigation() {
     { hash: 'faq', label: t('faq') },
   ];
 
-  // The journal and the privacy policy are EN/EL only, so switching one of
+  // The privacy policy and some articles are EN/EL only, so switching one of
   // them to any other language lands on that language's homepage instead of
   // a 404.
-  const isEnElOnlyPage =
-    pathname === '/journal' || pathname.startsWith('/journal/') || pathname === '/privacy';
   const pathForLocale = (locale: Locale) =>
-    isEnElOnlyPage && !isJournalLocale(locale) ? '/' : pathname;
+    localesForPath(pathname).includes(locale) ? pathname : '/';
 
   // The transparent header with white text only works over the homepage's
   // dark hero. Every other page (/book, /journal, booking confirmation) has a

@@ -3,10 +3,13 @@ import type { JournalPost } from '../types';
 export const post: JournalPost = {
   slug: 'luggage-storage-heraklion-complete-guide',
   publishedAt: '2026-09-14',
-  updatedAt: '2026-10-24',
+  updatedAt: '2026-12-25',
   content: {
     en: {
       title: 'Luggage Storage in Heraklion: The Complete Guide',
+      // The homepage is the page for "luggage storage Heraklion"; this one
+      // targets the question instead of competing with it.
+      metaTitle: 'Where to Leave Your Luggage in Heraklion: Full Guide',
       description:
         'Where to store luggage in Heraklion city centre, what it costs, opening hours, how booking works, and how staffed storage compares with lockers.',
       body: [
@@ -17,7 +20,7 @@ export const post: JournalPost = {
         { type: 'h2', text: 'Where to store luggage in Heraklion' },
         {
           type: 'p',
-          text: 'The most practical place to leave bags is the city centre, because that is where your day actually happens. [Our luggage storage](/) is at Sfakianaki 4, 71201 Heraklion, on a small street in the centre, and most of the places travellers need are within walking distance:',
+          text: 'The most practical place to leave bags is the city centre, because that is where your day actually happens. [Our luggage storage in Heraklion](/) is at Sfakianaki 4, 71201 Heraklion, on a small street in the centre, and most of the places travellers need are within walking distance:',
         },
         {
           type: 'ul',
@@ -122,6 +125,7 @@ export const post: JournalPost = {
     },
     el: {
       title: 'Φύλαξη Αποσκευών στο Ηράκλειο: Ο Πλήρης Οδηγός',
+      metaTitle: 'Πού να Αφήσετε Αποσκευές στο Ηράκλειο: Οδηγός',
       description:
         'Πού θα αφήσετε αποσκευές στο κέντρο του Ηρακλείου, πόσο κοστίζει, ωράριο, πώς γίνεται η κράτηση και πώς συγκρίνεται η φύλαξη με προσωπικό με τις θυρίδες.',
       body: [

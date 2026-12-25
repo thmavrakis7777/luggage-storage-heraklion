@@ -4,7 +4,7 @@ import { Logo } from '@/components/ui/Logo';
 import { locales, localeNames } from '@/i18n/config';
 import { business, googleMapsUrl, telHref, whatsappHref } from '@/lib/site';
 import { GA_MEASUREMENT_ID } from '@/lib/analytics';
-import { isJournalLocale } from '@/content/journal/types';
+import { isSourceLocale } from '@/content/journal/types';
 import { CookieSettingsButton } from './CookieSettingsButton';
 
 export function Footer() {
@@ -12,7 +12,6 @@ export function Footer() {
   const nav = useTranslations('nav');
   const tCookies = useTranslations('cookies');
   const locale = useLocale();
-  const showJournal = isJournalLocale(locale);
 
   return (
     <footer className="bg-ink-900 text-white">
@@ -35,9 +34,7 @@ export function Footer() {
               <li><Link href={{ pathname: '/', hash: 'pricing' }} className="hover:text-white transition-colors">{nav('pricing')}</Link></li>
               <li><Link href={{ pathname: '/', hash: 'location' }} className="hover:text-white transition-colors">{nav('location')}</Link></li>
               <li><Link href={{ pathname: '/', hash: 'faq' }} className="hover:text-white transition-colors">{nav('faq')}</Link></li>
-              {showJournal && (
-                <li><Link href="/journal" className="hover:text-white transition-colors">{nav('journal')}</Link></li>
-              )}
+              <li><Link href="/journal" className="hover:text-white transition-colors">{nav('journal')}</Link></li>
               <li><Link href="/book" className="hover:text-white transition-colors">{nav('bookNow')}</Link></li>
             </ul>
           </div>
@@ -70,7 +67,7 @@ export function Footer() {
             {/* The policy is written in EN/EL; the other languages get English. */}
             <Link
               href="/privacy"
-              locale={showJournal ? locale : 'en'}
+              locale={isSourceLocale(locale) ? locale : 'en'}
               className="underline underline-offset-2 hover:text-white/80 transition-colors"
             >
               {t('privacy')}

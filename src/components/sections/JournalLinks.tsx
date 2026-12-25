@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { getPost, isJournalLocale, type JournalPost } from '@/content/journal';
+import type { Locale } from '@/i18n/config';
+import { getPost, type LocalizedPost } from '@/content/journal';
 
 /** The articles linked from the homepage — the ones closest to what people
  * actually search for, so crawlers reach them one click from the root. */
@@ -13,13 +14,13 @@ const FEATURED_SLUGS = [
 ];
 
 export function JournalLinks() {
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const t = useTranslations('journal');
 
-  // The journal is EN/EL only; other locales have nothing to link to.
-  if (!isJournalLocale(locale)) return null;
-
-  const posts = FEATURED_SLUGS.map(getPost).filter((post): post is JournalPost => !!post);
+  // Only the ones written in this language.
+  const posts = FEATURED_SLUGS.map((slug) => getPost(slug, locale)).filter(
+    (post): post is LocalizedPost => !!post
+  );
 
   return (
     <section className="section-padding bg-white">
@@ -39,7 +40,7 @@ export function JournalLinks() {
                 className="group flex items-center justify-between gap-4 py-5"
               >
                 <span className="text-lg sm:text-xl font-serif text-ink-900 group-hover:text-brand-900 transition-colors">
-                  {post.content[locale].title}
+                  {post.content.title}
                 </span>
                 <span aria-hidden="true" className="text-brand-900">→</span>
               </Link>

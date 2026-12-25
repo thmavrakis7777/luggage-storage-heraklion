@@ -41,6 +41,38 @@ function renderBlock(block: Block, index: number) {
     );
   }
 
+  if (block.type === 'table') {
+    return (
+      <div key={index} className="mt-6 overflow-x-auto">
+        <table className="w-full text-left text-sm sm:text-base text-ink-600">
+          <thead>
+            <tr className="border-b-2 border-ink-900 text-ink-900">
+              {block.head.map((cell) => (
+                <th key={cell} scope="col" className="py-3 pr-4 font-medium align-bottom">
+                  {cell}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map(([label, ...cells]) => (
+              <tr key={label} className="border-b border-ink-100">
+                <th scope="row" className="py-3 pr-4 font-normal align-top">
+                  {label}
+                </th>
+                {cells.map((cell, i) => (
+                  <td key={i} className="py-3 pr-4 align-top whitespace-nowrap">
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   return (
     <p key={index} className="mt-4 text-ink-600 leading-relaxed">
       {renderText(block.text)}
@@ -48,8 +80,8 @@ function renderBlock(block: Block, index: number) {
   );
 }
 
-/** Long-form copy (journal articles, the privacy policy): paragraphs, h2s
- * and bullet lists, with `[text](/path)` links inside the text. */
+/** Long-form copy (journal articles, the privacy policy): paragraphs, h2s,
+ * bullet lists and tables, with `[text](/path)` links inside the text. */
 export function Prose({ blocks }: { blocks: Block[] }) {
   return <>{blocks.map(renderBlock)}</>;
 }
