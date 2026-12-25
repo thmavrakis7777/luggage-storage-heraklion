@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Consigne à Bagages Héraklion Centre | 10% de Réduction",
-    "description": "Consigne à bagages sécurisée au centre d'Héraklion. Toutes tailles, horaires flexibles, entreprise familiale. Réservez en ligne et économisez 10%."
+    "title": "Consigne à Bagages Héraklion Centre | Dès 2,70 € en Ligne",
+    "description": "Sac à dos dès 2,70 €, grande valise 4,50 € par jour en réservant en ligne. Avec personnel, pièce fermée sous vidéosurveillance, à 1 min du bus de l'aéroport."
   },
   "nav": {
     "home": "Accueil",
@@ -25,8 +25,8 @@
     "ctaSecondary": "Nous Trouver"
   },
   "walkIn": {
-    "title": "Sans Rendez-vous Bienvenus — Aucune Réservation Nécessaire",
-    "subtitle": "Réservez en ligne à tout moment pour 10% de réduction (25% si vous laissez vos bagages 3 jours ou plus). Réservation à l'avance requise lun, mer et sam après 15h00, et le dimanche toute la journée."
+    "title": "Sans Réservation la Plupart du Temps",
+    "subtitle": "Merci de réserver à l'avance pour lun, mer et sam après 15h00, et le dimanche toute la journée. En ligne, vous économisez aussi 10% (25% dès 3 jours de garde)."
   },
   "benefits": {
     "price": "Dès €3 / Jour",
@@ -85,11 +85,11 @@
     "items": {
       "secure": {
         "title": "Stockage Sécurisé",
-        "description": "Vos bagages sont conservés en sécurité chez nous aussi longtemps que nécessaire."
+        "description": "Chaque bagage reçoit une étiquette et vous recevez un reçu. Notre personnel le garde dans une pièce fermée à clé et sous vidéosurveillance."
       },
       "flexible": {
         "title": "Service Flexible",
-        "description": "Déposez et récupérez vos bagages aux horaires qui vous conviennent."
+        "description": "Ouvert tous les jours, jusqu'à 21h00 en semaine et 20h00 le week-end. Pour quelques heures, une nuit ou des semaines."
       },
       "family": {
         "title": "Entreprise Familiale Accueillante",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Deposito Bagagli Heraklion Centro | 10% di Sconto Online",
-    "description": "Deposito bagagli sicuro nel centro di Heraklion. Ogni misura, orari flessibili, gestione familiare. Prenota online in 30 secondi e risparmia il 10%."
+    "title": "Deposito Bagagli Heraklion Centro | Da 2,70 € Online",
+    "description": "Zaino da 2,70 €, valigia grande 4,50 € al giorno prenotando online. Con personale, locale chiuso a chiave e videosorvegliato, a 1 min dal bus per l'aeroporto."
   },
   "nav": {
     "home": "Home",
@@ -25,8 +25,8 @@
     "ctaSecondary": "Come Trovarci"
   },
   "walkIn": {
-    "title": "Accettiamo Clienti Senza Prenotazione",
-    "subtitle": "Prenota online in qualsiasi momento per il 10% di sconto (25% se lasci i bagagli per 3+ giorni). Prenotazione anticipata richiesta lun, mer e sab dopo le 15:00, e tutta la domenica."
+    "title": "Quasi Sempre Anche Senza Prenotazione",
+    "subtitle": "Prenota in anticipo per lun, mer e sab dopo le 15:00, e per tutta la domenica. Online risparmi anche il 10% (25% se lasci i bagagli per 3+ giorni)."
   },
   "benefits": {
     "price": "Da €3 / Giorno",
@@ -85,11 +85,11 @@
     "items": {
       "secure": {
         "title": "Deposito Sicuro",
-        "description": "I tuoi bagagli sono al sicuro con noi per tutto il tempo di cui hai bisogno."
+        "description": "Ogni bagaglio riceve un'etichetta e tu una ricevuta. Il nostro personale lo custodisce in un locale chiuso a chiave e videosorvegliato."
       },
       "flexible": {
         "title": "Servizio Flessibile",
-        "description": "Lascia e ritira i tuoi bagagli negli orari più comodi per te."
+        "description": "Aperto tutti i giorni, fino alle 21:00 nei feriali e alle 20:00 nel weekend. Per qualche ora, una notte o settimane."
       },
       "family": {
         "title": "Attività Familiare e Cordiale",

@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { googleReviewsUrl } from '@/lib/site';
 import {
   ShieldCheckIcon,
   ClockIcon,
@@ -21,6 +22,7 @@ const icons = {
 
 export function WhyChooseUs() {
   const t = useTranslations('why');
+  const tSuccess = useTranslations('success');
   const keys = Object.keys(icons) as (keyof typeof icons)[];
 
   return (
@@ -48,6 +50,12 @@ export function WhyChooseUs() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-12 text-center">
+          <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+            {tSuccess('readReviews')}
+          </a>
         </div>
       </div>
     </section>

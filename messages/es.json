@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Consigna de Equipaje Heraklion Centro | 10% de Descuento",
-    "description": "Consigna de equipaje segura en el centro de Heraklion. Cualquier tamaño, horario flexible, negocio familiar. Reserva online con un 10% de descuento."
+    "title": "Consigna de Equipaje Heraklion Centro | Desde 2,70 € Online",
+    "description": "Mochila desde 2,70 €, maleta grande 4,50 € al día reservando online. Con personal, cuarto cerrado con cámaras, a 1 min del autobús al aeropuerto."
   },
   "nav": {
     "home": "Inicio",
@@ -25,8 +25,8 @@
     "ctaSecondary": "Cómo Llegar"
   },
   "walkIn": {
-    "title": "Aceptamos Clientes Sin Reserva",
-    "subtitle": "Reserva online en cualquier momento y obtén un 10% de descuento (25% si dejas tu equipaje 3+ días). Reserva anticipada necesaria lun, mié y sáb después de las 15:00, y todo el domingo."
+    "title": "Casi Siempre Puedes Venir Sin Reserva",
+    "subtitle": "Reserva con antelación para lun, mié y sáb después de las 15:00, y todo el domingo. Online también ahorras un 10% (25% si dejas tu equipaje 3+ días)."
   },
   "benefits": {
     "price": "Desde €3 / Día",
@@ -85,11 +85,11 @@
     "items": {
       "secure": {
         "title": "Almacenamiento Seguro",
-        "description": "Tu equipaje se guarda de forma segura con nosotros durante el tiempo que necesites."
+        "description": "Cada maleta lleva una etiqueta y tú recibes un recibo. Nuestro personal la guarda en un cuarto cerrado con llave y con cámaras."
       },
       "flexible": {
         "title": "Servicio Flexible",
-        "description": "Deja y recoge tu equipaje en los horarios que mejor te convengan."
+        "description": "Abierto todos los días, hasta las 21:00 entre semana y las 20:00 el fin de semana. Para unas horas, una noche o semanas."
       },
       "family": {
         "title": "Negocio Familiar y Cercano",
