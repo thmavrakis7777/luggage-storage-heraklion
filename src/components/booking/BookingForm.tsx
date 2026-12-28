@@ -8,7 +8,6 @@ import {
   ClockIcon,
   UserIcon,
   PhoneIcon,
-  ExclamationTriangleIcon,
 } from '@heroicons/react/24/outline';
 import {
   calculatePrice,
@@ -19,7 +18,6 @@ import {
 } from '@/lib/pricing';
 import {
   currentSlotInHeraklion,
-  isAdvanceBookingRequired,
   timeOptionsFor,
   todayInHeraklion,
 } from '@/lib/hours';
@@ -113,11 +111,6 @@ export function BookingForm() {
     const options = timeOptionsFor(pickupDate);
     return pickupDate === dropoffDate ? options.filter((time) => time > dropoffTime) : options;
   }, [pickupDate, dropoffDate, dropoffTime]);
-
-  const needsAdvanceBooking = useMemo(
-    () => (dropoffDate && dropoffTime ? isAdvanceBookingRequired(dropoffDate, dropoffTime) : false),
-    [dropoffDate, dropoffTime]
-  );
 
   function setQuantity(size: keyof LuggageQuantities, delta: number) {
     setItems((prev) => ({ ...prev, [size]: Math.max(0, Math.min(50, prev[size] + delta)) }));
@@ -342,13 +335,6 @@ export function BookingForm() {
 
       {dropoffDate && dropoffDate === today && dropoffTimeOptions.length === 0 && (
         <p className="text-sm text-ink-500">{t('form.noTimesToday')}</p>
-      )}
-
-      {needsAdvanceBooking && (
-        <div className="flex gap-3 bg-brand-50 border border-brand-500/40 p-4" role="status">
-          <ExclamationTriangleIcon className="w-5 h-5 flex-shrink-0 text-brand-900 mt-0.5" />
-          <p className="text-sm text-ink-800">{t('form.advanceBookingWarning')}</p>
-        </div>
       )}
 
       <div>

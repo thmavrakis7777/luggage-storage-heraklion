@@ -1,6 +1,6 @@
 /**
  * Confirmed opening hours and the conditional advance-booking rule, kept in
- * one place so the booking form warning, the Location section, and
+ * one place so the booking form, the Location section, and
  * structured data all read from the same source instead of duplicating
  * hard-coded hours across components.
  *
@@ -46,10 +46,6 @@ export const OPENING_HOURS_SCHEMA = [
   { days: ['Sunday'], open: '10:00', close: '20:00' },
 ] as const;
 
-const ADVANCE_BOOKING_CUTOFF = '15:00';
-/** Monday, Wednesday, Saturday — matches Date#getUTCDay() (0=Sun). */
-const ADVANCE_BOOKING_AFTERNOON_DAYS = new Set([1, 3, 6]);
-
 /** Today's calendar date in Heraklion (Europe/Athens), regardless of the
  * executing environment's own timezone — the single source of truth for
  * "today" used by both the booking form's date picker and the /api/book
@@ -65,17 +61,6 @@ export function todayInHeraklion(): string {
 export function weekdayOf(dateStr: string): number {
   const [y, m, d] = dateStr.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-}
-
-/**
- * Whether the given drop-off date/time falls in a window where staff is
- * only on-site by appointment, so advance booking is required rather than
- * a walk-in.
- */
-export function isAdvanceBookingRequired(dropoffDate: string, dropoffTime: string): boolean {
-  const weekday = weekdayOf(dropoffDate);
-  if (weekday === 0) return true;
-  return ADVANCE_BOOKING_AFTERNOON_DAYS.has(weekday) && dropoffTime >= ADVANCE_BOOKING_CUTOFF;
 }
 
 export const TIME_SLOT_INTERVAL_MINUTES = 30;
