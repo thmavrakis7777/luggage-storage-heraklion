@@ -261,6 +261,7 @@
       "backpack": "Zaino",
       "cabin": "Bagaglio a Mano / Medio",
       "large": "Grande",
+      "pricePerDay": "{price} / giorno",
       "decrease": "Diminuisci quantità: {item}",
       "increase": "Aumenta quantità: {item}",
       "privacyNote": "Usiamo il tuo nome e il tuo numero di telefono solo per gestire la prenotazione. Leggi la nostra <link>informativa sulla privacy</link> (in inglese).",

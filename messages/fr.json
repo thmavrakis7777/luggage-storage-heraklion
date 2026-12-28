@@ -261,6 +261,7 @@
       "backpack": "Sac à Dos",
       "cabin": "Cabine / Moyen",
       "large": "Grand",
+      "pricePerDay": "{price} / jour",
       "decrease": "Diminuer la quantité : {item}",
       "increase": "Augmenter la quantité : {item}",
       "privacyNote": "Nous utilisons votre nom et votre numéro de téléphone uniquement pour gérer votre réservation. Consultez notre <link>politique de confidentialité</link> (en anglais).",

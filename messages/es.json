@@ -261,6 +261,7 @@
       "backpack": "Mochila",
       "cabin": "Cabina / Mediana",
       "large": "Grande",
+      "pricePerDay": "{price} / día",
       "decrease": "Reducir cantidad: {item}",
       "increase": "Aumentar cantidad: {item}",
       "privacyNote": "Usamos tu nombre y tu teléfono solo para gestionar tu reserva. Consulta nuestra <link>política de privacidad</link> (en inglés).",

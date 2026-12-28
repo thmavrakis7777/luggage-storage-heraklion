@@ -261,6 +261,7 @@
       "backpack": "Backpack",
       "cabin": "Cabin / Medium",
       "large": "Large",
+      "pricePerDay": "{price} / day",
       "decrease": "Decrease quantity: {item}",
       "increase": "Increase quantity: {item}",
       "privacyNote": "We use your name and phone number only to manage your booking. See our <link>privacy policy</link>.",

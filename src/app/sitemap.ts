@@ -15,7 +15,7 @@ import { PRIVACY_UPDATED } from '@/content/privacy';
 const HOME_UPDATED = '2026-12-25';
 // Visible copy only: the 2026-10-24 search title/description change left the
 // page itself as it was.
-const BOOK_UPDATED = '2026-09-24';
+const BOOK_UPDATED = '2026-12-28';
 
 const pages = ['', '/book'];
 

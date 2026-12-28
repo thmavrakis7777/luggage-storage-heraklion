@@ -261,6 +261,7 @@
       "backpack": "Rucksack",
       "cabin": "Kabinengröße / Mittel",
       "large": "Groß",
+      "pricePerDay": "{price} / Tag",
       "decrease": "Anzahl verringern: {item}",
       "increase": "Anzahl erhöhen: {item}",
       "privacyNote": "Wir verwenden Ihren Namen und Ihre Telefonnummer nur zur Abwicklung Ihrer Buchung. Siehe unsere <link>Datenschutzerklärung</link> (auf Englisch).",

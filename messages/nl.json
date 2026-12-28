@@ -261,6 +261,7 @@
       "backpack": "Rugzak",
       "cabin": "Handbagage / Middel",
       "large": "Groot",
+      "pricePerDay": "{price} / dag",
       "decrease": "Aantal verlagen: {item}",
       "increase": "Aantal verhogen: {item}",
       "privacyNote": "We gebruiken je naam en telefoonnummer alleen om je boeking te regelen. Lees ons <link>privacybeleid</link> (in het Engels).",

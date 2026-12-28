@@ -13,7 +13,9 @@ import {
   calculatePrice,
   computeStorageDays,
   formatCents,
+  formatEuros,
   LUGGAGE_SIZES,
+  PRICE_PER_DAY_CENTS,
   type LuggageQuantities,
 } from '@/lib/pricing';
 import {
@@ -246,10 +248,15 @@ export function BookingForm() {
               value={dropoffDate}
               min={today}
               onChange={(e) => {
-                setDropoffDate(e.target.value);
+                const date = e.target.value;
+                setDropoffDate(date);
                 setDropoffTime('');
                 setPickupTime('');
-                if (pickupDate && pickupDate < e.target.value) setPickupDate(e.target.value);
+                // Most bags are collected the same day, so pick-up follows drop-off
+                // until the customer chooses a later date.
+                if (date && (!pickupDate || pickupDate === dropoffDate || pickupDate < date)) {
+                  setPickupDate(date);
+                }
               }}
               className={inputClass}
             />
@@ -292,7 +299,12 @@ export function BookingForm() {
             <select
               id="dropoff"
               value={dropoffTime}
-              onChange={(e) => setDropoffTime(e.target.value)}
+              onChange={(e) => {
+                const time = e.target.value;
+                setDropoffTime(time);
+                // This pick-up time is no longer on offer, so ask for it again.
+                if (pickupDate === dropoffDate && pickupTime <= time) setPickupTime('');
+              }}
               disabled={!dropoffDate}
               className={`${inputClass} appearance-none disabled:opacity-60`}
             >
@@ -347,7 +359,12 @@ export function BookingForm() {
               key={size}
               className="flex items-center justify-between gap-4 py-3 px-4 border border-ink-200"
             >
-              <span className="text-sm font-medium text-ink-800">{t(`form.${size}`)}</span>
+              <span className="text-sm font-medium text-ink-800">
+                {t(`form.${size}`)}
+                <span className="block font-normal text-ink-500">
+                  {t('form.pricePerDay', { price: formatEuros(PRICE_PER_DAY_CENTS[size]) })}
+                </span>
+              </span>
               <div className="flex items-center gap-4">
                 <button
                   type="button"
