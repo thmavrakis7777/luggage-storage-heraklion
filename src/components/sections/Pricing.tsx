@@ -21,13 +21,13 @@ export function Pricing() {
               <div className="h-full p-8 border border-ink-100 bg-brand-50 text-center">
                 <h3 className="text-lg font-medium text-ink-900">{t(`${tier}.name`)}</h3>
                 <div className="mt-4 flex items-baseline justify-center gap-1">
-                  <span className="font-serif text-4xl font-light text-ink-900">
+                  <span className="font-sans text-4xl font-semibold tracking-tight text-ink-900">
                     {formatEuros(onlinePricePerDayCents(tier))}
                   </span>
                   <span className="text-ink-500 text-sm">{t(`${tier}.unit`)}</span>
                 </div>
                 <p className="mt-1 text-sm font-medium text-brand-900">{t('onlinePrice')}</p>
-                <p className="mt-3 text-sm text-ink-500">
+                <p className="mt-3 text-sm text-ink-600">
                   {t('storePrice', { price: formatEuros(PRICE_PER_DAY_CENTS[tier]) })}
                 </p>
               </div>
