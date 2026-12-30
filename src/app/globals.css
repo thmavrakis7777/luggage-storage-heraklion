@@ -93,6 +93,12 @@
     text-wrap: balance;
   }
 
+  /* Cormorant's default digits sit at different heights, which makes prices
+     and times in headings hard to read. */
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-variant-numeric: lining-nums;
+  }
+
   p {
     text-wrap: pretty;
   }
