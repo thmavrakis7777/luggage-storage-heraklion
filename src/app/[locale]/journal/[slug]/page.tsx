@@ -160,7 +160,7 @@ export default async function JournalPostPage({
               {' · '}
               {t('readingTime', { minutes: readingMinutes(content.body) })}
             </p>
-            <h1 className="mt-4 text-4xl sm:text-5xl font-serif font-light leading-tight text-ink-900">
+            <h1 className="mt-4 text-3xl sm:text-4xl font-display font-semibold leading-tight text-ink-900">
               {content.title}
             </h1>
             <p className="mt-5 text-body-large">{content.description}</p>
@@ -172,7 +172,7 @@ export default async function JournalPostPage({
         </article>
 
         <div className="mt-14 bg-white shadow-xl p-8 sm:p-10 text-center">
-          <h2 className="text-2xl font-serif font-light text-ink-900">{t('ctaTitle')}</h2>
+          <h2 className="text-2xl font-display font-semibold text-ink-900">{t('ctaTitle')}</h2>
           <p className="mt-3 text-ink-500">{t('ctaText')}</p>
           <Link href="/book" className="btn-primary mt-6 inline-flex">
             {tNav('bookNow')}
@@ -191,7 +191,7 @@ export default async function JournalPostPage({
                   href={`/journal/${other.slug}`}
                   className="group block py-5"
                 >
-                  <h3 className="text-lg font-serif font-normal text-ink-900 group-hover:text-brand-900 transition-colors">
+                  <h3 className="text-lg font-display font-semibold text-ink-900 group-hover:text-brand-900 transition-colors">
                     {other.content.title}
                   </h3>
                   <p className="mt-1 text-sm text-ink-500 leading-relaxed">

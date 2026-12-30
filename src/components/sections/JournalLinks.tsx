@@ -39,7 +39,7 @@ export function JournalLinks() {
                 href={`/journal/${post.slug}`}
                 className="group flex items-center justify-between gap-4 py-5"
               >
-                <span className="text-lg sm:text-xl font-serif text-ink-900 group-hover:text-brand-900 transition-colors">
+                <span className="text-lg sm:text-xl font-display font-semibold text-ink-900 group-hover:text-brand-900 transition-colors">
                   {post.content.title}
                 </span>
                 <span aria-hidden="true" className="text-brand-900">→</span>

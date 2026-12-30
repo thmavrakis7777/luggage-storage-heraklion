@@ -56,7 +56,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       <div className="container-narrow">
         <article>
           <header>
-            <h1 className="text-4xl sm:text-5xl font-serif font-light leading-tight text-ink-900">
+            <h1 className="text-3xl sm:text-4xl font-display font-semibold leading-tight text-ink-900">
               {content.title}
             </h1>
             <p className="mt-4 text-xs font-medium tracking-wider text-ink-400 uppercase">

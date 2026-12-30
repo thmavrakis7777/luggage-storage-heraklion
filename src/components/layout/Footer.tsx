@@ -20,7 +20,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Logo size={40} />
-              <span className="font-serif text-lg text-white">{business.name}</span>
+              <span className="font-display font-semibold text-lg text-white">{business.name}</span>
             </Link>
             <p className="mt-4 text-white/60 max-w-sm">{t('tagline')}</p>
           </div>

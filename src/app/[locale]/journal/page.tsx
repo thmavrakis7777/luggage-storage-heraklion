@@ -97,7 +97,7 @@ export default async function JournalPage({
                   <p className="text-xs font-medium tracking-wider text-ink-400 uppercase">
                     {t('readingTime', { minutes: readingMinutes(content.body) })}
                   </p>
-                  <h2 className="mt-2 text-2xl sm:text-3xl font-serif font-light text-ink-900 group-hover:text-brand-900 transition-colors">
+                  <h2 className="mt-2 text-2xl sm:text-3xl font-display font-semibold text-ink-900 group-hover:text-brand-900 transition-colors">
                     {content.title}
                   </h2>
                   <p className="mt-3 text-ink-500 leading-relaxed">{content.description}</p>
@@ -111,7 +111,7 @@ export default async function JournalPage({
         </div>
 
         <div className="mt-14 bg-white shadow-xl p-8 sm:p-10 text-center">
-          <h2 className="text-2xl font-serif font-light text-ink-900">{t('ctaTitle')}</h2>
+          <h2 className="text-2xl font-display font-semibold text-ink-900">{t('ctaTitle')}</h2>
           <p className="mt-3 text-ink-500">{t('ctaText')}</p>
           <Link href="/book" className="btn-primary mt-6 inline-flex">
             {tNav('bookNow')}

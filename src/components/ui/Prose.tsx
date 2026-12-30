@@ -22,7 +22,7 @@ function renderText(text: string) {
 function renderBlock(block: Block, index: number) {
   if (block.type === 'h2') {
     return (
-      <h2 key={index} className="mt-10 mb-3 text-2xl font-serif font-medium text-ink-900">
+      <h2 key={index} className="mt-10 mb-3 text-2xl font-display font-semibold text-ink-900">
         {block.text}
       </h2>
     );

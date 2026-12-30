@@ -19,7 +19,7 @@ export function Pricing() {
           {LUGGAGE_SIZES.map((tier) => (
             <TiltCard key={tier} intensity={0.3}>
               <div className="h-full p-8 border border-ink-100 bg-brand-50 text-center">
-                <h3 className="text-lg font-medium text-ink-900">{t(`${tier}.name`)}</h3>
+                <h3 className="text-lg font-semibold text-ink-900">{t(`${tier}.name`)}</h3>
                 <div className="mt-4 flex items-baseline justify-center gap-1">
                   <span className="font-sans text-4xl font-semibold tracking-tight text-ink-900">
                     {formatEuros(onlinePricePerDayCents(tier))}
