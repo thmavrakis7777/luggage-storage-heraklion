@@ -29,7 +29,7 @@
     "subtitle": "Reserva con antelación para lun, mié y sáb después de las 15:00, y todo el domingo. Online también ahorras un 10% (25% si dejas tu equipaje 3+ días)."
   },
   "benefits": {
-    "price": "Desde €3 / Día",
+    "price": "Desde €2.70 / Día Online",
     "discount": "10% de Descuento por Reserva Online",
     "payment": "Efectivo o Tarjeta en Tienda",
     "anySize": "Cualquier Tamaño de Maleta",
@@ -61,19 +61,18 @@
     "subtitle": "Pagas por maleta, por día. Aceptamos cualquier tamaño.",
     "backpack": {
       "name": "Mochila",
-      "price": "€3",
       "unit": "/ día"
     },
     "cabin": {
       "name": "Cabina / Mediana",
-      "price": "€4",
       "unit": "/ día"
     },
     "large": {
       "name": "Grande",
-      "price": "€5",
       "unit": "/ día"
     },
+    "onlinePrice": "reservando online",
+    "storePrice": "{price} en la tienda",
     "anySize": "Aceptamos cualquier tamaño de maleta. Combina distintos tamaños en una misma reserva.",
     "specialRates": "¿Reservas para un grupo grande? Pregúntanos por nuestras tarifas especiales.",
     "discountNote": "Reserva online y consigue un 10% de descuento automáticamente. Deja tu equipaje 3 días o más y ahorra un 25% en su lugar.",

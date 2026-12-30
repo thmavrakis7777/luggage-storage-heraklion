@@ -29,7 +29,7 @@
     "subtitle": "Bitte buchen Sie im Voraus für Mo, Mi & Sa nach 15:00 Uhr sowie sonntags ganztägig. Online sparen Sie außerdem 10% (25% ab 3 Tagen Aufbewahrung)."
   },
   "benefits": {
-    "price": "Ab €3 / Tag",
+    "price": "Ab €2.70 / Tag Online",
     "discount": "10% Rabatt bei Online-Buchung",
     "payment": "Bar oder Karte vor Ort",
     "anySize": "Jede Gepäckgröße",
@@ -61,19 +61,18 @@
     "subtitle": "Zahlung pro Gepäckstück, pro Tag. Jede Gepäckgröße wird angenommen.",
     "backpack": {
       "name": "Rucksack",
-      "price": "€3",
       "unit": "/ Tag"
     },
     "cabin": {
       "name": "Kabinengröße / Mittel",
-      "price": "€4",
       "unit": "/ Tag"
     },
     "large": {
       "name": "Groß",
-      "price": "€5",
       "unit": "/ Tag"
     },
+    "onlinePrice": "bei Online-Buchung",
+    "storePrice": "{price} vor Ort",
     "anySize": "Jede Gepäckgröße wird angenommen. Kombinieren Sie verschiedene Größen in einer Buchung.",
     "specialRates": "Buchung für eine große Gruppe? Fragen Sie uns nach unseren Sonderkonditionen.",
     "discountNote": "Online buchen und automatisch 10% Rabatt erhalten. Lassen Sie Ihr Gepäck 3 Tage oder länger bei uns und sparen Sie stattdessen 25%.",

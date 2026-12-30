@@ -1,10 +1,10 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { formatEuros, LUGGAGE_SIZES, onlinePricePerDayCents, PRICE_PER_DAY_CENTS } from '@/lib/pricing';
 import { TiltCard } from '@/components/ui/TiltCard';
 
 export function Pricing() {
   const t = useTranslations('pricing');
-  const tiers = ['backpack', 'cabin', 'large'] as const;
 
   return (
     <section id="pricing" className="section-padding bg-white">
@@ -16,16 +16,20 @@ export function Pricing() {
         </div>
 
         <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-          {tiers.map((tier) => (
+          {LUGGAGE_SIZES.map((tier) => (
             <TiltCard key={tier} intensity={0.3}>
               <div className="h-full p-8 border border-ink-100 bg-brand-50 text-center">
                 <h3 className="text-lg font-medium text-ink-900">{t(`${tier}.name`)}</h3>
                 <div className="mt-4 flex items-baseline justify-center gap-1">
                   <span className="font-serif text-4xl font-light text-ink-900">
-                    {t(`${tier}.price`)}
+                    {formatEuros(onlinePricePerDayCents(tier))}
                   </span>
                   <span className="text-ink-500 text-sm">{t(`${tier}.unit`)}</span>
                 </div>
+                <p className="mt-1 text-sm font-medium text-brand-900">{t('onlinePrice')}</p>
+                <p className="mt-3 text-sm text-ink-500">
+                  {t('storePrice', { price: formatEuros(PRICE_PER_DAY_CENTS[tier]) })}
+                </p>
               </div>
             </TiltCard>
           ))}

@@ -29,7 +29,7 @@
     "subtitle": "Boek graag vooraf voor ma, wo & za na 15:00 uur, en de hele zondag. Online bespaar je ook 10% (25% als je je bagage 3+ dagen achterlaat)."
   },
   "benefits": {
-    "price": "Vanaf €3 / Dag",
+    "price": "Vanaf €2.70 / Dag Online",
     "discount": "10% Korting bij Online Boeking",
     "payment": "Contant of Kaart in de Winkel",
     "anySize": "Elke Koffergrootte",
@@ -61,19 +61,18 @@
     "subtitle": "Je betaalt per tas, per dag. Elke koffergrootte wordt geaccepteerd.",
     "backpack": {
       "name": "Rugzak",
-      "price": "€3",
       "unit": "/ dag"
     },
     "cabin": {
       "name": "Handbagage / Middel",
-      "price": "€4",
       "unit": "/ dag"
     },
     "large": {
       "name": "Groot",
-      "price": "€5",
       "unit": "/ dag"
     },
+    "onlinePrice": "bij online boeken",
+    "storePrice": "{price} in de winkel",
     "anySize": "Elke koffergrootte wordt geaccepteerd. Combineer verschillende maten in één boeking.",
     "specialRates": "Boeken voor een grote groep? Vraag ons naar onze speciale tarieven.",
     "discountNote": "Boek online voor 10% korting — automatisch. Laat je bagage 3 dagen of langer bij ons achter en bespaar in plaats daarvan 25%.",
