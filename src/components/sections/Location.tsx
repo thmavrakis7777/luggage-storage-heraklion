@@ -25,7 +25,7 @@ export function Location() {
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-start gap-2 text-xl font-serif text-ink-900 hover:text-brand-900 transition-colors"
+                className="mt-2 inline-flex items-start gap-2 text-xl font-display font-semibold text-ink-900 hover:text-brand-900 transition-colors"
               >
                 <MapPinIcon className="w-6 h-6 flex-shrink-0 text-brand-800 mt-0.5" />
                 {business.streetAddress}, {business.postalCode} {business.addressLocality}, {business.addressRegion}, Greece
@@ -91,7 +91,7 @@ export function Location() {
                 <span className="flex h-12 w-12 items-center justify-center bg-white border border-ink-100">
                   <MapPinIcon className="h-6 w-6 text-brand-800" />
                 </span>
-                <span className="font-serif text-xl text-ink-900">
+                <span className="font-display font-semibold text-xl text-ink-900">
                   {business.streetAddress}, {business.addressLocality}
                 </span>
                 <span className="inline-flex items-center justify-center px-6 py-3 border border-ink-900 text-sm font-medium tracking-wide text-ink-900 transition-colors duration-200 group-hover:bg-ink-900 group-hover:text-white">

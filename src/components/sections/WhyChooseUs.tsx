@@ -42,7 +42,7 @@ export function WhyChooseUs() {
                   <Icon className="w-5 h-5 text-brand-800" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-ink-900">{t(`items.${key}.title`)}</h3>
+                  <h3 className="font-semibold text-ink-900">{t(`items.${key}.title`)}</h3>
                   <p className="mt-1 text-sm text-ink-500 leading-relaxed">
                     {t(`items.${key}.description`)}
                   </p>

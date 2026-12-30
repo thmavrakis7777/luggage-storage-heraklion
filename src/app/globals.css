@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   /* Brand yellow — sampled directly from the Luggage Storage Heraklion logo (#FFD600) */
   --color-brand-50: #fffbe6;
@@ -53,15 +53,6 @@
     scroll-behavior: smooth;
   }
 
-  /* Greek pages only: Cormorant has no Greek glyphs, and its metric fallback
-     (Times New Roman) covers Greek, so Greek headings rendered in Times.
-     Here Latin still comes from Cormorant and Greek falls through to EB
-     Garamond. 'Cormorant Garamond Fallback' is left out on purpose — it
-     would claim the Greek glyphs before EB Garamond could. */
-  html:lang(el) {
-    --font-serif: 'Cormorant Garamond', var(--font-eb-garamond), ui-serif, Georgia, serif;
-  }
-
   /* Every page names Greek in Greek ("Ελληνικά") in the language menus and
      footer. Set in Inter, that one word downloaded Inter's Greek file
      (~19 KB) on every non-Greek page; system fonts already have Greek. */
@@ -89,7 +80,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    @apply font-display tracking-tight;
     text-wrap: balance;
   }
 
@@ -121,7 +112,7 @@
   }
 
   .text-headline {
-    @apply text-3xl sm:text-4xl md:text-5xl font-serif font-light leading-tight;
+    @apply text-3xl sm:text-4xl font-display font-semibold leading-tight;
   }
 
   .text-body-large {

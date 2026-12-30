@@ -15,10 +15,10 @@ export function HowItWorks() {
         <div className="grid md:grid-cols-3 gap-10 md:gap-8">
           {steps.map((key) => (
             <div key={key} className="text-center md:text-left">
-              <span className="font-serif text-6xl font-light text-brand-800">
+              <span className="font-sans text-5xl font-semibold tracking-tight text-brand-800">
                 {t(`${key}.number`)}
               </span>
-              <h3 className="mt-4 text-xl font-serif font-medium text-ink-900">
+              <h3 className="mt-4 text-xl font-display font-semibold text-ink-900">
                 {t(`${key}.title`)}
               </h3>
               <p className="mt-2 text-ink-500 leading-relaxed">{t(`${key}.description`)}</p>

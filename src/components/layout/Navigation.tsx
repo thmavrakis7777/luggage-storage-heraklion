@@ -100,7 +100,7 @@ export function Navigation() {
             <span
               className={`flex flex-col leading-tight ${solid ? 'text-ink-900' : 'text-white'}`}
             >
-              <span className="font-serif text-base sm:text-lg lg:text-xl font-medium tracking-tight">
+              <span className="font-display text-base sm:text-lg lg:text-xl font-semibold tracking-tight">
                 Luggage Storage
               </span>
               <span
@@ -206,7 +206,7 @@ export function Navigation() {
                   key={link.hash}
                   href={{ pathname: '/', hash: link.hash }}
                   onClick={() => setIsOpen(false)}
-                  className="text-lg font-serif font-normal tracking-wide text-ink-800 py-1"
+                  className="text-lg font-display font-semibold tracking-tight text-ink-800 py-1"
                 >
                   {link.label}
                 </Link>
