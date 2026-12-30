@@ -1,10 +1,11 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { MapPinIcon, PhoneIcon, ChatBubbleLeftRightIcon, ClockIcon } from '@heroicons/react/24/outline';
 import { business, googleMapsUrl, telHref, whatsappHref } from '@/lib/site';
 import { OPENING_HOURS_DISPLAY } from '@/lib/hours';
 import { MapEmbed } from '@/components/ui/MapEmbed';
 
 export function Location() {
+  const locale = useLocale();
   const t = useTranslations('location');
   const tHours = useTranslations('hours');
   const distanceKeys = ['cathedral', 'lions', 'port', 'busStation', 'airport'] as const;
@@ -82,9 +83,11 @@ export function Location() {
           <div className="aspect-[4/3] w-full overflow-hidden border border-ink-100">
             <MapEmbed
               title={t('mapTitle')}
+              // Without hl, Google picks the language from the visitor's browser
+              // or location, not from the page.
               src={`https://maps.google.com/maps?q=${encodeURIComponent(
                 `${business.streetAddress}, ${business.postalCode} ${business.addressLocality}, Greece`
-              )}&z=16&output=embed`}
+              )}&z=16&output=embed&hl=${locale}`}
             >
               {/* Faint grid drawn in CSS: reads as a map without loading one. */}
               <span className="flex h-full w-full flex-col items-center justify-center gap-4 p-6 text-center bg-paper-100 bg-[linear-gradient(to_right,rgb(16_14_12/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(16_14_12/0.05)_1px,transparent_1px)] bg-[size:32px_32px]">
