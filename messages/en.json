@@ -29,7 +29,7 @@
     "subtitle": "Please book ahead for Mon, Wed & Sat after 15:00 and all day Sunday. Booking online also saves you 10% (25% when you leave your luggage for 3+ days)."
   },
   "benefits": {
-    "price": "From €3 / Day",
+    "price": "From €2.70 / Day Online",
     "discount": "10% OFF Online Booking",
     "payment": "Cash or Card at Store",
     "anySize": "Any Luggage Size",
@@ -61,19 +61,18 @@
     "subtitle": "Pay per bag, per day. Any luggage size accepted.",
     "backpack": {
       "name": "Backpack",
-      "price": "€3",
       "unit": "/ day"
     },
     "cabin": {
       "name": "Cabin / Medium",
-      "price": "€4",
       "unit": "/ day"
     },
     "large": {
       "name": "Large",
-      "price": "€5",
       "unit": "/ day"
     },
+    "onlinePrice": "with online booking",
+    "storePrice": "{price} at the store",
     "anySize": "Any luggage size accepted. Mix and match sizes in one booking.",
     "specialRates": "Booking for a large group? Ask us for our special rates.",
     "discountNote": "Book online for 10% off — automatically. Leave your luggage for 3+ days and get a 25% discount instead.",

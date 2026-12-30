@@ -76,6 +76,11 @@ export function calculatePrice(items: LuggageQuantities, storageDays: number): P
   };
 }
 
+/** One bag for one day, booked online — the headline price on the homepage. */
+export function onlinePricePerDayCents(size: LuggageSize): number {
+  return calculatePrice({ backpack: 0, cabin: 0, large: 0, [size]: 1 }, 1).finalPriceCents;
+}
+
 export function formatCents(cents: number): string {
   return `€${(cents / 100).toFixed(2)}`;
 }

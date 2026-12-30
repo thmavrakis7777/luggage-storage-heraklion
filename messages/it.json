@@ -29,7 +29,7 @@
     "subtitle": "Prenota in anticipo per lun, mer e sab dopo le 15:00, e per tutta la domenica. Online risparmi anche il 10% (25% se lasci i bagagli per 3+ giorni)."
   },
   "benefits": {
-    "price": "Da €3 / Giorno",
+    "price": "Da €2.70 / Giorno Online",
     "discount": "10% di Sconto su Prenotazione Online",
     "payment": "Contanti o Carta in Negozio",
     "anySize": "Qualsiasi Misura di Bagaglio",
@@ -61,19 +61,18 @@
     "subtitle": "Paghi per bagaglio, per giorno. Accettiamo qualsiasi misura.",
     "backpack": {
       "name": "Zaino",
-      "price": "€3",
       "unit": "/ giorno"
     },
     "cabin": {
       "name": "Bagaglio a Mano / Medio",
-      "price": "€4",
       "unit": "/ giorno"
     },
     "large": {
       "name": "Grande",
-      "price": "€5",
       "unit": "/ giorno"
     },
+    "onlinePrice": "prenotando online",
+    "storePrice": "{price} in negozio",
     "anySize": "Accettiamo qualsiasi misura di bagaglio. Puoi combinare misure diverse nella stessa prenotazione.",
     "specialRates": "Prenoti per un gruppo numeroso? Chiedici le nostre tariffe speciali.",
     "discountNote": "Prenota online per il 10% di sconto — automaticamente. Lascia i bagagli per 3 giorni o più e risparmia invece il 25%.",

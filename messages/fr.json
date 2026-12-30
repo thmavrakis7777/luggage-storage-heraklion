@@ -29,7 +29,7 @@
     "subtitle": "Merci de réserver à l'avance pour lun, mer et sam après 15h00, et le dimanche toute la journée. En ligne, vous économisez aussi 10% (25% dès 3 jours de garde)."
   },
   "benefits": {
-    "price": "Dès €3 / Jour",
+    "price": "Dès €2.70 / Jour en Ligne",
     "discount": "10% de Réduction en Réservant en Ligne",
     "payment": "Espèces ou Carte en Magasin",
     "anySize": "Toutes Tailles de Bagages",
@@ -61,19 +61,18 @@
     "subtitle": "Vous payez par bagage, par jour. Toutes tailles de bagages acceptées.",
     "backpack": {
       "name": "Sac à Dos",
-      "price": "€3",
       "unit": "/ jour"
     },
     "cabin": {
       "name": "Cabine / Moyen",
-      "price": "€4",
       "unit": "/ jour"
     },
     "large": {
       "name": "Grand",
-      "price": "€5",
       "unit": "/ jour"
     },
+    "onlinePrice": "en réservant en ligne",
+    "storePrice": "{price} sur place",
     "anySize": "Toutes tailles de bagages acceptées. Combinez différentes tailles dans une même réservation.",
     "specialRates": "Vous réservez pour un grand groupe ? Demandez-nous nos tarifs spéciaux.",
     "discountNote": "Réservez en ligne pour 10% de réduction — automatiquement. Laissez vos bagages 3 jours ou plus et économisez 25% à la place.",
