@@ -260,7 +260,7 @@
       "backpack": "Rucksack",
       "cabin": "Kabinengröße / Mittel",
       "large": "Groß",
-      "pricePerDay": "{price} / Tag",
+      "pricePerDay": "{price} / Tag online",
       "decrease": "Anzahl verringern: {item}",
       "increase": "Anzahl erhöhen: {item}",
       "privacyNote": "Wir verwenden Ihren Namen und Ihre Telefonnummer nur zur Abwicklung Ihrer Buchung. Siehe unsere <link>Datenschutzerklärung</link> (auf Englisch).",
@@ -296,6 +296,8 @@
   "success": {
     "title": "Ihre Gepäckaufbewahrung ist reserviert. Ihre Reise kann beginnen.",
     "reference": "Buchungsnummer",
+    "saveWhatsapp": "In WhatsApp speichern",
+    "saveWhatsappNote": "Öffnet eine Nachricht an uns mit Ihren Buchungsdaten. Senden Sie sie ab, dann bleiben sie in Ihrem Chat.",
     "details": "Buchungsdetails",
     "dates": "Daten",
     "duration": "Dauer",

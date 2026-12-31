@@ -15,7 +15,7 @@ import {
   formatCents,
   formatEuros,
   LUGGAGE_SIZES,
-  PRICE_PER_DAY_CENTS,
+  onlinePricePerDayCents,
   type LuggageQuantities,
 } from '@/lib/pricing';
 import {
@@ -126,8 +126,8 @@ export function BookingForm() {
     // real reason here instead of a generic failure after submitting.
     const customerName = name.trim();
     const customerPhone = normalizePhone(phone);
-    if (customerName.length < 2) return setError(tErr('name'));
-    if (!PHONE_PATTERN.test(customerPhone)) return setError(tErr('phone'));
+    if (price.totalBags < 1) return setError(tErr('noItems'));
+    if (price.totalBags > 50) return setError(tErr('tooManyBags'));
     if (!dropoffDate) return setError(tErr('dropoffDate'));
     if (dropoffDate < today) return setError(tErr('dateInPast'));
     if (!pickupDate) return setError(tErr('pickupDate'));
@@ -140,8 +140,8 @@ export function BookingForm() {
     if (pickupDate === dropoffDate && pickupTime <= dropoffTime) {
       return setError(tErr('pickupBeforeDropoffTime'));
     }
-    if (price.totalBags < 1) return setError(tErr('noItems'));
-    if (price.totalBags > 50) return setError(tErr('tooManyBags'));
+    if (customerName.length < 2) return setError(tErr('name'));
+    if (!PHONE_PATTERN.test(customerPhone)) return setError(tErr('phone'));
 
     trackBookingStarted();
 
@@ -196,42 +196,47 @@ export function BookingForm() {
         className="hidden"
       />
 
-      <div className="grid sm:grid-cols-2 gap-6">
-        <div>
-          <label htmlFor="name" className="block text-xs font-medium tracking-wider text-ink-500 uppercase mb-2">
-            {t('form.name')}
-          </label>
-          <div className="relative">
-            <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
-            <input
-              id="name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t('form.namePlaceholder')}
-              autoComplete="name"
-              maxLength={100}
-              className={inputClass}
-            />
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="phone" className="block text-xs font-medium tracking-wider text-ink-500 uppercase mb-2">
-            {t('form.phone')}
-          </label>
-          <div className="relative">
-            <PhoneIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
-            <input
-              id="phone"
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder={t('form.phonePlaceholder')}
-              autoComplete="tel"
-              className={inputClass}
-            />
-          </div>
+      {/* Bags and dates first, so the price is on screen before the form asks
+          for a name and phone number. */}
+      <div>
+        <span className="block text-xs font-medium tracking-wider text-ink-500 uppercase mb-2">
+          {t('form.luggageSize')}
+        </span>
+        <div className="space-y-3">
+          {LUGGAGE_SIZES.map((size) => (
+            <div
+              key={size}
+              className="flex items-center justify-between gap-4 py-3 px-4 border border-ink-200"
+            >
+              <span className="text-sm font-medium text-ink-800">
+                {t(`form.${size}`)}
+                <span className="block font-normal text-ink-500">
+                  {t('form.pricePerDay', { price: formatEuros(onlinePricePerDayCents(size, storageDays)) })}
+                </span>
+              </span>
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setQuantity(size, -1)}
+                  aria-label={t('form.decrease', { item: t(`form.${size}`) })}
+                  className="w-10 h-10 flex items-center justify-center border border-ink-200 hover:border-ink-400 transition-colors text-lg"
+                >
+                  −
+                </button>
+                <span className="w-6 text-center font-medium" aria-live="polite">
+                  {items[size]}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity(size, 1)}
+                  aria-label={t('form.increase', { item: t(`form.${size}`) })}
+                  className="w-10 h-10 flex items-center justify-center border border-ink-200 hover:border-ink-400 transition-colors text-lg"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -349,48 +354,6 @@ export function BookingForm() {
         <p className="text-sm text-ink-500">{t('form.noTimesToday')}</p>
       )}
 
-      <div>
-        <span className="block text-xs font-medium tracking-wider text-ink-500 uppercase mb-2">
-          {t('form.luggageSize')}
-        </span>
-        <div className="space-y-3">
-          {LUGGAGE_SIZES.map((size) => (
-            <div
-              key={size}
-              className="flex items-center justify-between gap-4 py-3 px-4 border border-ink-200"
-            >
-              <span className="text-sm font-medium text-ink-800">
-                {t(`form.${size}`)}
-                <span className="block font-normal text-ink-500">
-                  {t('form.pricePerDay', { price: formatEuros(PRICE_PER_DAY_CENTS[size]) })}
-                </span>
-              </span>
-              <div className="flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => setQuantity(size, -1)}
-                  aria-label={t('form.decrease', { item: t(`form.${size}`) })}
-                  className="w-10 h-10 flex items-center justify-center border border-ink-200 hover:border-ink-400 transition-colors text-lg"
-                >
-                  −
-                </button>
-                <span className="w-6 text-center font-medium" aria-live="polite">
-                  {items[size]}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity(size, 1)}
-                  aria-label={t('form.increase', { item: t(`form.${size}`) })}
-                  className="w-10 h-10 flex items-center justify-center border border-ink-200 hover:border-ink-400 transition-colors text-lg"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
       <div className="bg-paper-100 p-6 space-y-2">
         <p className="text-sm font-medium tracking-wider text-ink-500 uppercase mb-1">
           {t('summary.title')}
@@ -416,6 +379,45 @@ export function BookingForm() {
           <span>{formatCents(price.finalPriceCents)}</span>
         </div>
         <p className="text-xs text-ink-400 pt-1">{t('summary.paymentNote')}</p>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-6">
+        <div>
+          <label htmlFor="name" className="block text-xs font-medium tracking-wider text-ink-500 uppercase mb-2">
+            {t('form.name')}
+          </label>
+          <div className="relative">
+            <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
+            <input
+              id="name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={t('form.namePlaceholder')}
+              autoComplete="name"
+              maxLength={100}
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="phone" className="block text-xs font-medium tracking-wider text-ink-500 uppercase mb-2">
+            {t('form.phone')}
+          </label>
+          <div className="relative">
+            <PhoneIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
+            <input
+              id="phone"
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder={t('form.phonePlaceholder')}
+              autoComplete="tel"
+              className={inputClass}
+            />
+          </div>
+        </div>
       </div>
 
       {error && (

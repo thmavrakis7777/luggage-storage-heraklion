@@ -260,7 +260,7 @@
       "backpack": "Zaino",
       "cabin": "Bagaglio a Mano / Medio",
       "large": "Grande",
-      "pricePerDay": "{price} / giorno",
+      "pricePerDay": "{price} / giorno online",
       "decrease": "Diminuisci quantità: {item}",
       "increase": "Aumenta quantità: {item}",
       "privacyNote": "Usiamo il tuo nome e il tuo numero di telefono solo per gestire la prenotazione. Leggi la nostra <link>informativa sulla privacy</link> (in inglese).",
@@ -296,6 +296,8 @@
   "success": {
     "title": "I vostri bagagli sono al sicuro. Il vostro viaggio può iniziare.",
     "reference": "Codice Prenotazione",
+    "saveWhatsapp": "Salva su WhatsApp",
+    "saveWhatsappNote": "Apre un messaggio per noi con i dati della prenotazione. Invialo e resteranno nella tua chat.",
     "details": "Dettagli Prenotazione",
     "dates": "Date",
     "duration": "Durata",

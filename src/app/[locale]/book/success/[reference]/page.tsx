@@ -3,7 +3,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { CheckCircleIcon, MapPinIcon, PhoneIcon, ChatBubbleLeftRightIcon, StarIcon } from '@heroicons/react/24/outline';
 import { Link } from '@/i18n/navigation';
 import { getSupabaseClient } from '@/lib/supabase';
-import { business, googleMapsUrl, googleReviewsUrl, telHref, whatsappHref } from '@/lib/site';
+import { business, googleMapsUrl, googlePlaceUrl, googleReviewsUrl, telHref, whatsappHref } from '@/lib/site';
 import type { LuggageSize } from '@/lib/pricing';
 
 const sizeLabelKey = { backpack: 'backpack', cabin: 'cabin', large: 'large' } as const;
@@ -81,6 +81,19 @@ export default async function BookingSuccessPage({
       ? formatDate(booking.dropoff_date, locale)
       : `${formatDate(booking.dropoff_date, locale)} → ${formatDate(booking.pickup_date, locale)}`;
 
+  // We take no email, so nothing is sent to the customer. This opens a chat
+  // with us, prefilled, which leaves them a copy of the booking.
+  const whatsappMessage = [
+    business.name,
+    `${t('reference')}: ${booking.booking_reference}`,
+    `${t('dropoffTime')}: ${formatDate(booking.dropoff_date, locale)}, ${formatTime(booking.dropoff_time)}`,
+    `${t('pickupTime')}: ${formatDate(booking.pickup_date, locale)}, ${formatTime(booking.pickup_time)}`,
+    `${t('luggage')}: ${itemsLabel}`,
+    `${t('final')}: €${Number(booking.final_price).toFixed(2)}`,
+    `${business.streetAddress}, ${business.postalCode} ${business.addressLocality}`,
+    googlePlaceUrl,
+  ].join('\n');
+
   return (
     <section className="section-padding pt-28 md:pt-32 bg-paper-50 min-h-screen">
       <div className="container-narrow mx-auto">
@@ -90,6 +103,16 @@ export default async function BookingSuccessPage({
           <p className="mt-3 text-sm tracking-widest uppercase text-ink-400">
             {t('reference')}: <span className="font-semibold text-ink-900">{booking.booking_reference}</span>
           </p>
+          <a
+            href={`${whatsappHref}?text=${encodeURIComponent(whatsappMessage)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary mt-6 inline-flex items-center gap-2"
+          >
+            <ChatBubbleLeftRightIcon className="w-4 h-4" />
+            {t('saveWhatsapp')}
+          </a>
+          <p className="mt-3 text-sm text-ink-500 max-w-md mx-auto">{t('saveWhatsappNote')}</p>
         </div>
 
         <div className="bg-white shadow-xl p-6 sm:p-10 space-y-8">

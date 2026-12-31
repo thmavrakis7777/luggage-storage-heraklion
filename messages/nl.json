@@ -260,7 +260,7 @@
       "backpack": "Rugzak",
       "cabin": "Handbagage / Middel",
       "large": "Groot",
-      "pricePerDay": "{price} / dag",
+      "pricePerDay": "{price} / dag online",
       "decrease": "Aantal verlagen: {item}",
       "increase": "Aantal verhogen: {item}",
       "privacyNote": "We gebruiken je naam en telefoonnummer alleen om je boeking te regelen. Lees ons <link>privacybeleid</link> (in het Engels).",
@@ -296,6 +296,8 @@
   "success": {
     "title": "Uw bagage is gereserveerd. Uw reis kan beginnen.",
     "reference": "Boekingsnummer",
+    "saveWhatsapp": "Bewaren in WhatsApp",
+    "saveWhatsappNote": "Opent een bericht aan ons met je boekingsgegevens. Verstuur het en ze blijven in je chat staan.",
     "details": "Boekingsgegevens",
     "dates": "Data",
     "duration": "Duur",

@@ -260,7 +260,7 @@
       "backpack": "Sac à Dos",
       "cabin": "Cabine / Moyen",
       "large": "Grand",
-      "pricePerDay": "{price} / jour",
+      "pricePerDay": "{price} / jour en ligne",
       "decrease": "Diminuer la quantité : {item}",
       "increase": "Augmenter la quantité : {item}",
       "privacyNote": "Nous utilisons votre nom et votre numéro de téléphone uniquement pour gérer votre réservation. Consultez notre <link>politique de confidentialité</link> (en anglais).",
@@ -296,6 +296,8 @@
   "success": {
     "title": "Vos bagages sont réservés. Votre voyage peut commencer.",
     "reference": "Référence de Réservation",
+    "saveWhatsapp": "Enregistrer dans WhatsApp",
+    "saveWhatsappNote": "Ouvre un message pour nous avec les détails de votre réservation. Envoyez-le et ils restent dans votre discussion.",
     "details": "Détails de la Réservation",
     "dates": "Dates",
     "duration": "Durée",

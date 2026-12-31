@@ -260,7 +260,7 @@
       "backpack": "Backpack",
       "cabin": "Cabin / Medium",
       "large": "Large",
-      "pricePerDay": "{price} / day",
+      "pricePerDay": "{price} / day online",
       "decrease": "Decrease quantity: {item}",
       "increase": "Increase quantity: {item}",
       "privacyNote": "We use your name and phone number only to manage your booking. See our <link>privacy policy</link>.",
@@ -296,6 +296,8 @@
   "success": {
     "title": "Your bags are booked. Your journey can begin.",
     "reference": "Booking Reference",
+    "saveWhatsapp": "Save on WhatsApp",
+    "saveWhatsappNote": "Opens a message to us with your booking details. Send it and they stay in your chat.",
     "details": "Booking Details",
     "dates": "Dates",
     "duration": "Duration",
