@@ -438,6 +438,7 @@ export function BookingForm() {
             <PhoneIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
             <input
               id="phone"
+              aria-describedby="phone-hint"
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
@@ -449,6 +450,9 @@ export function BookingForm() {
               className={inputClass}
             />
           </div>
+          <p id="phone-hint" className="mt-2 text-sm text-ink-500">
+            {t('form.phoneHint')}
+          </p>
         </div>
       </div>
 
