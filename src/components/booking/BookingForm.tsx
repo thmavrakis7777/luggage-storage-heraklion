@@ -7,7 +7,7 @@ import {
   CalendarDaysIcon,
   ClockIcon,
   UserIcon,
-  ChevronDownIcon,
+  PhoneIcon,
 } from '@heroicons/react/24/outline';
 import {
   calculatePrice,
@@ -23,8 +23,8 @@ import {
   timeOptionsFor,
   todayInHeraklion,
 } from '@/lib/hours';
-import { CALLING_CODES, type countryOptions } from '@/lib/countries';
 import { NAME_PATTERN } from '@/lib/name';
+import { isPhone, normalizePhone } from '@/lib/phone';
 import { trackBookingStarted, trackBookingCompleted } from '@/lib/analytics';
 import type { Locale } from '@/i18n/config';
 import { isSourceLocale } from '@/content/journal/types';
@@ -76,43 +76,7 @@ function errorKeyFor(issues: ServerIssue[] | undefined): string {
   );
 }
 
-/** The country suggested for the phone number: the browser's first language
- * that isn't English (de-AT → AT, ro → RO), else the page's own. English says
- * little about where a visitor is from, so on the English page it's left to
- * them rather than guessed wrong. */
-const PAGE_COUNTRY: Partial<Record<Locale, string>> = {
-  el: 'GR', de: 'DE', fr: 'FR', it: 'IT', es: 'ES', nl: 'NL',
-};
-function suggestedCountry(locale: Locale): string {
-  for (const language of navigator.languages ?? []) {
-    try {
-      const { language: base, region } = new Intl.Locale(language).maximize();
-      if (base !== 'en' && region && region in CALLING_CODES) return region;
-    } catch {
-      // Not a valid language tag — try the next one.
-    }
-  }
-  return PAGE_COUNTRY[locale] ?? '';
-}
-
-const hasCountryCode = (phone: string) => /^\s*(\+|00)/.test(phone);
-
-/** The number as the server will store it, undefined if it isn't valid. If the
- * check itself can't load, the server decides. */
-async function checkPhone(raw: string, country: string): Promise<string | undefined> {
-  try {
-    const { toE164 } = await import('@/lib/phone');
-    return toE164(raw, country || undefined);
-  } catch {
-    return hasCountryCode(raw) ? raw : `+${CALLING_CODES[country]} ${raw}`;
-  }
-}
-
-interface BookingFormProps {
-  countries: ReturnType<typeof countryOptions>;
-}
-
-export function BookingForm({ countries }: BookingFormProps) {
+export function BookingForm() {
   const t = useTranslations('booking');
   const tErr = useTranslations('booking.errors');
   const locale = useLocale() as Locale;
@@ -120,7 +84,6 @@ export function BookingForm({ countries }: BookingFormProps) {
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [chosenCountry, setChosenCountry] = useState<string | null>(null);
   const [dropoffDate, setDropoffDate] = useState('');
   const [pickupDate, setPickupDate] = useState('');
   const [dropoffTime, setDropoffTime] = useState('');
@@ -131,10 +94,6 @@ export function BookingForm({ countries }: BookingFormProps) {
   const [error, setError] = useState<string | null>(null);
 
   const today = useSyncExternalStore(subscribeToNothing, todayInHeraklion, noDateOnServer);
-
-  // Known only in the browser, like today's date above.
-  const suggested = useSyncExternalStore(subscribeToNothing, () => suggestedCountry(locale), () => '');
-  const country = chosenCountry ?? suggested;
 
   const storageDays = useMemo(
     () => (dropoffDate && pickupDate ? computeStorageDays(dropoffDate, pickupDate) : 1),
@@ -160,24 +119,6 @@ export function BookingForm({ countries }: BookingFormProps) {
     setItems((prev) => ({ ...prev, [size]: Math.max(0, Math.min(50, prev[size] + delta)) }));
   }
 
-  /** Spaces the number for reading, so a typo stands out. A country code typed
-   * into the field moves to the country list. */
-  async function tidyPhone() {
-    if (!phone.trim() || (!country && !hasCountryCode(phone))) return;
-    try {
-      const { toE164, splitPhone } = await import('@/lib/phone');
-      const valid = toE164(phone, country || undefined);
-      if (!valid) return;
-      const { country: found, rest } = splitPhone(valid);
-      const known = found ?? (hasCountryCode(phone) ? undefined : country);
-      if (!known || !(known in CALLING_CODES)) return;
-      setPhone((current) => (current === phone ? rest : current));
-      setChosenCountry(known);
-    } catch {
-      // Cosmetic only — submitting checks the number again.
-    }
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -185,6 +126,7 @@ export function BookingForm({ countries }: BookingFormProps) {
     // Mirrors the server's rules (booking-schema.ts), so a customer sees the
     // real reason here instead of a generic failure after submitting.
     const customerName = name.trim();
+    const customerPhone = normalizePhone(phone);
     if (price.totalBags < 1) return setError(tErr('noItems'));
     if (price.totalBags > 50) return setError(tErr('tooManyBags'));
     if (!dropoffDate) return setError(tErr('dropoffDate'));
@@ -200,19 +142,12 @@ export function BookingForm({ countries }: BookingFormProps) {
       return setError(tErr('pickupBeforeDropoffTime'));
     }
     if (!NAME_PATTERN.test(customerName)) return setError(tErr('name'));
-    if (!phone.trim()) return setError(tErr('phone'));
-    if (!country && !hasCountryCode(phone)) return setError(tErr('phoneCountry'));
+    if (!isPhone(customerPhone)) return setError(tErr('phone'));
+
+    trackBookingStarted();
 
     setSubmitting(true);
     try {
-      const customerPhone = await checkPhone(phone, country);
-      if (!customerPhone) {
-        setError(tErr('phone'));
-        return;
-      }
-
-      trackBookingStarted();
-
       const res = await fetch('/api/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -461,7 +396,6 @@ export function BookingForm({ countries }: BookingFormProps) {
               onChange={(e) => setName(e.target.value)}
               placeholder={t('form.namePlaceholder')}
               autoComplete="name"
-              required
               maxLength={100}
               className={inputClass}
             />
@@ -472,56 +406,18 @@ export function BookingForm({ countries }: BookingFormProps) {
           <label htmlFor="phone" className="block text-xs font-medium tracking-wider text-ink-500 uppercase mb-2">
             {t('form.phone')}
           </label>
-          <div className="flex">
-            {/* Shows only the code; the list itself is by country name. */}
-            <div className="relative flex-shrink-0 border border-r-0 border-ink-200 bg-paper-50 focus-within:border-ink-500">
-              <span
-                aria-hidden="true"
-                className="flex h-full items-center gap-1.5 px-3 text-ink-900 whitespace-nowrap"
-              >
-                {country ? `+${CALLING_CODES[country]}` : t('form.country')}
-                <ChevronDownIcon className="w-4 h-4 text-ink-400" />
-              </span>
-              <select
-                id="phoneCountry"
-                aria-label={t('form.phoneCountry')}
-                value={country}
-                onChange={(e) => setChosenCountry(e.target.value)}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              >
-                <option value="" disabled>
-                  {t('form.phoneCountry')}
-                </option>
-                {countries.frequent.map(({ iso, name: label }) => (
-                  <option key={`frequent-${iso}`} value={iso}>
-                    {label} (+{CALLING_CODES[iso]})
-                  </option>
-                ))}
-                <option disabled>──────────</option>
-                {countries.others.map(({ iso, name: label }) => (
-                  <option key={iso} value={iso}>
-                    {label} (+{CALLING_CODES[iso]})
-                  </option>
-                ))}
-              </select>
-            </div>
+          <div className="relative">
+            <PhoneIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-400" />
             <input
               id="phone"
-              aria-describedby="phone-hint"
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              onBlur={tidyPhone}
-              required
-              maxLength={40}
               placeholder={t('form.phonePlaceholder')}
               autoComplete="tel"
-              className={`${inputClass} !pl-4 min-w-0`}
+              className={inputClass}
             />
           </div>
-          <p id="phone-hint" className="mt-2 text-sm text-ink-500">
-            {t('form.phoneHint')}
-          </p>
         </div>
       </div>
 

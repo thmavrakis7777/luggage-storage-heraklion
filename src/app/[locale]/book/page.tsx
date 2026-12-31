@@ -1,8 +1,6 @@
 import { setRequestLocale, getTranslations, getMessages } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
 import type { Metadata, ResolvingMetadata } from 'next';
-import type { Locale } from '@/i18n/config';
-import { countryOptions } from '@/lib/countries';
 import { BookingForm } from '@/components/booking/BookingForm';
 import { locales } from '@/i18n/config';
 import { siteUrl, business } from '@/lib/site';
@@ -68,7 +66,7 @@ export default async function BookPage({
         <div className="bg-white shadow-xl p-6 sm:p-10">
           {/* The booking copy is only needed in the browser on this page. */}
           <NextIntlClientProvider messages={{ booking: messages.booking }}>
-            <BookingForm countries={countryOptions(locale as Locale)} />
+            <BookingForm />
           </NextIntlClientProvider>
         </div>
       </div>

@@ -1,35 +1,18 @@
-import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/max';
+/** Accepted phone format, shared by the booking form (instant feedback) and
+ * the server schema (authoritative): an optional leading +, then
+ * digits, spaces, brackets or dashes, with 7–15 digits in all. Deliberately
+ * loose: a wrong number costs less than a lost booking. Kept free of zod so the form can
+ * import it without pulling the schema library into the browser bundle. */
+const PHONE_PATTERN = /^[+\d][\d\s()-]{5,19}$/;
 
-function parse(raw: string, country: string) {
-  // Slashes are common separators the parser doesn't expect.
-  return parsePhoneNumberFromString(raw.replace(/\//g, ' ').trim(), country as CountryCode);
+export function isPhone(phone: string): boolean {
+  const digits = phone.replace(/\D/g, '').length;
+  return PHONE_PATTERN.test(phone) && digits >= 7 && digits <= 15;
 }
 
-/**
- * A dialable number as +306951508538, or undefined. A number typed with its
- * own country code keeps it; otherwise `country` (ISO 3166) applies.
- *
- * Greek numbers must match the numbering plan. For other countries only the
- * country code and length are checked, because the library's prefix lists lag
- * behind and would turn real customers away. It can't tell whether the line
- * exists. Shared by the booking form (loaded on demand — the numbering plans
- * are large) and the server (authoritative).
- */
-export function toE164(raw: string, country = 'GR'): string | undefined {
-  const phone = parse(raw, country);
-  if (!phone || phone.ext) return undefined;
-  const ok = phone.countryCallingCode === '30' ? phone.isValid() : phone.isPossible();
-  return ok ? phone.number : undefined;
-}
-
-/** Splits a valid number for the form: its country, and the rest spaced for
- * reading, e.g. GR and "695 150 8538". The country is undefined where several
- * share a code and the number doesn't settle which. */
-export function splitPhone(e164: string): { country?: string; rest: string } {
-  const phone = parse(e164, 'GR');
-  if (!phone) return { rest: e164 };
-  return {
-    country: phone.country,
-    rest: phone.formatInternational().replace(`+${phone.countryCallingCode} `, ''),
-  };
+/** Dots and slashes are common separators (e.g. 695.150.8538) that
+ * isPhone doesn't allow — they become spaces instead of getting a
+ * real number rejected. */
+export function normalizePhone(raw: string): string {
+  return raw.replace(/[./]/g, ' ').trim();
 }

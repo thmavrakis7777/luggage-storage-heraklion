@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { LUGGAGE_SIZES } from './pricing';
 import { isValidTimeSlot } from './hours';
 import { NAME_PATTERN } from './name';
-import { toE164 } from './phone';
+import { isPhone } from './phone';
 import { locales } from '@/i18n/config';
 
 const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'invalid_date');
@@ -27,13 +27,9 @@ export const bookingInputSchema = z
     customerName: z.string().trim().max(100).regex(NAME_PATTERN, 'invalid_name'),
     customerPhone: z
       .string()
-      .max(40)
-      .transform((raw, ctx) => {
-        const phone = toE164(raw);
-        if (phone) return phone;
-        ctx.addIssue({ code: 'custom', message: 'invalid_phone' });
-        return z.NEVER;
-      }),
+      .trim()
+      .max(20)
+      .refine(isPhone, 'invalid_phone'),
     dropoffDate: dateSchema,
     pickupDate: dateSchema,
     dropoffTime: timeSchema,
