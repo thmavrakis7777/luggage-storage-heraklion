@@ -278,7 +278,7 @@
     },
     "errors": {
       "name": "Bitte geben Sie Ihren Namen ein.",
-      "phone": "Bitte geben Sie eine gültige Telefonnummer ein.",
+      "phone": "Diese Telefonnummer scheint nicht zu stimmen. Bitte prüfen Sie sie und geben Sie die Ländervorwahl an, z. B. +49 für Deutschland.",
       "dropoffDate": "Bitte wählen Sie ein Abgabedatum.",
       "pickupDate": "Bitte wählen Sie ein Abholdatum.",
       "dateInPast": "Bitte wählen Sie heute oder ein zukünftiges Datum.",

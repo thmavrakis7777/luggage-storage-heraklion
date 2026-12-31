@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { LUGGAGE_SIZES } from './pricing';
 import { isValidTimeSlot } from './hours';
-import { PHONE_PATTERN } from './phone';
+import { NAME_PATTERN } from './name';
+import { toE164 } from './phone';
 import { locales } from '@/i18n/config';
 
 const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'invalid_date');
@@ -23,13 +24,16 @@ export const luggageItemsSchema = z
 /** Shared validation for the booking form (client) and the /api/book route (server, authoritative). */
 export const bookingInputSchema = z
   .object({
-    customerName: z.string().trim().min(2).max(100),
+    customerName: z.string().trim().max(100).regex(NAME_PATTERN, 'invalid_name'),
     customerPhone: z
       .string()
-      .trim()
-      .min(6)
-      .max(20)
-      .regex(PHONE_PATTERN, 'invalid_phone'),
+      .max(40)
+      .transform((raw, ctx) => {
+        const phone = toE164(raw);
+        if (phone) return phone;
+        ctx.addIssue({ code: 'custom', message: 'invalid_phone' });
+        return z.NEVER;
+      }),
     dropoffDate: dateSchema,
     pickupDate: dateSchema,
     dropoffTime: timeSchema,

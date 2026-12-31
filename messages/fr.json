@@ -278,7 +278,7 @@
     },
     "errors": {
       "name": "Veuillez saisir votre nom.",
-      "phone": "Veuillez saisir un numéro de téléphone valide.",
+      "phone": "Ce numéro de téléphone ne semble pas correct. Vérifiez-le et ajoutez l'indicatif du pays, par ex. +33 pour la France.",
       "dropoffDate": "Veuillez sélectionner une date de dépôt.",
       "pickupDate": "Veuillez sélectionner une date de retrait.",
       "dateInPast": "Veuillez sélectionner aujourd'hui ou une date future.",

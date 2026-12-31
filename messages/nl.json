@@ -278,7 +278,7 @@
     },
     "errors": {
       "name": "Vul je naam in.",
-      "phone": "Vul een geldig telefoonnummer in.",
+      "phone": "Dit telefoonnummer lijkt niet te kloppen. Controleer het en zet de landcode ervoor, bijv. +31 voor Nederland.",
       "dropoffDate": "Selecteer een inleverdatum.",
       "pickupDate": "Selecteer een ophaaldatum.",
       "dateInPast": "Selecteer vandaag of een datum in de toekomst.",

@@ -278,7 +278,7 @@
     },
     "errors": {
       "name": "Por favor, introduce tu nombre.",
-      "phone": "Por favor, introduce un teléfono válido.",
+      "phone": "Este número de teléfono no parece correcto. Revísalo e incluye el prefijo del país, p. ej. +34 para España.",
       "dropoffDate": "Por favor, selecciona una fecha de entrega.",
       "pickupDate": "Por favor, selecciona una fecha de recogida.",
       "dateInPast": "Por favor, selecciona hoy o una fecha futura.",

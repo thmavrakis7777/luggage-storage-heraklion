@@ -278,7 +278,7 @@
     },
     "errors": {
       "name": "Inserisci il tuo nome.",
-      "phone": "Inserisci un numero di telefono valido.",
+      "phone": "Questo numero di telefono non sembra corretto. Controllalo e aggiungi il prefisso del Paese, ad es. +39 per l'Italia.",
       "dropoffDate": "Seleziona una data di consegna.",
       "pickupDate": "Seleziona una data di ritiro.",
       "dateInPast": "Seleziona la data odierna o una data futura.",

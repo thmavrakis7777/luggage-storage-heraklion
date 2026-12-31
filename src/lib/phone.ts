@@ -1,12 +1,22 @@
-/** Accepted phone format, shared by the booking form (instant feedback) and
- * the server schema (authoritative): an optional leading +, then 6–20
- * digits, spaces, brackets or dashes. Kept free of zod so the form can
- * import it without pulling the schema library into the browser bundle. */
-export const PHONE_PATTERN = /^[+\d][\d\s()-]{5,19}$/;
+import { parsePhoneNumberFromString } from 'libphonenumber-js/max';
 
-/** Dots and slashes are common separators (e.g. 695.150.8538) that
- * PHONE_PATTERN doesn't allow — they become spaces instead of getting a
- * real number rejected. */
-export function normalizePhone(raw: string): string {
-  return raw.replace(/[./]/g, ' ').trim();
+/**
+ * A dialable number as +306951508538, or undefined. Greek numbers must match
+ * the numbering plan; for other countries only the country code and length are
+ * checked, because the library's prefix lists lag behind and would turn real
+ * customers away. It can't tell whether the line exists. Without a country code the number is read as Greek, so foreign
+ * visitors have to include theirs. Shared by the booking form (loaded on
+ * demand — the numbering plans are large) and the server (authoritative).
+ */
+export function toE164(raw: string): string | undefined {
+  // Slashes are common separators the parser doesn't expect.
+  const phone = parsePhoneNumberFromString(raw.replace(/\//g, ' ').trim(), 'GR');
+  if (!phone || phone.ext) return undefined;
+  const ok = phone.countryCallingCode === '30' ? phone.isValid() : phone.isPossible();
+  return ok ? phone.number : undefined;
+}
+
+/** The same number spaced for reading, e.g. +30 695 150 8538. */
+export function formatPhone(e164: string): string {
+  return parsePhoneNumberFromString(e164)?.formatInternational() ?? e164;
 }

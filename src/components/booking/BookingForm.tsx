@@ -23,7 +23,7 @@ import {
   timeOptionsFor,
   todayInHeraklion,
 } from '@/lib/hours';
-import { normalizePhone, PHONE_PATTERN } from '@/lib/phone';
+import { NAME_PATTERN } from '@/lib/name';
 import { trackBookingStarted, trackBookingCompleted } from '@/lib/analytics';
 import type { Locale } from '@/i18n/config';
 import { isSourceLocale } from '@/content/journal/types';
@@ -75,6 +75,17 @@ function errorKeyFor(issues: ServerIssue[] | undefined): string {
   );
 }
 
+/** The number as the server will store it, undefined if it isn't valid. If the
+ * check itself can't load, the number goes to the server as typed. */
+async function checkPhone(raw: string): Promise<string | undefined> {
+  try {
+    const { toE164 } = await import('@/lib/phone');
+    return toE164(raw);
+  } catch {
+    return raw;
+  }
+}
+
 export function BookingForm() {
   const t = useTranslations('booking');
   const tErr = useTranslations('booking.errors');
@@ -118,6 +129,18 @@ export function BookingForm() {
     setItems((prev) => ({ ...prev, [size]: Math.max(0, Math.min(50, prev[size] + delta)) }));
   }
 
+  /** Shows the number back with its country code, so a typo stands out. */
+  async function tidyPhone() {
+    if (!phone.trim()) return;
+    try {
+      const { toE164, formatPhone } = await import('@/lib/phone');
+      const valid = toE164(phone);
+      if (valid) setPhone((current) => (current === phone ? formatPhone(valid) : current));
+    } catch {
+      // Cosmetic only — submitting checks the number again.
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -125,7 +148,6 @@ export function BookingForm() {
     // Mirrors the server's rules (booking-schema.ts), so a customer sees the
     // real reason here instead of a generic failure after submitting.
     const customerName = name.trim();
-    const customerPhone = normalizePhone(phone);
     if (price.totalBags < 1) return setError(tErr('noItems'));
     if (price.totalBags > 50) return setError(tErr('tooManyBags'));
     if (!dropoffDate) return setError(tErr('dropoffDate'));
@@ -140,13 +162,19 @@ export function BookingForm() {
     if (pickupDate === dropoffDate && pickupTime <= dropoffTime) {
       return setError(tErr('pickupBeforeDropoffTime'));
     }
-    if (customerName.length < 2) return setError(tErr('name'));
-    if (!PHONE_PATTERN.test(customerPhone)) return setError(tErr('phone'));
-
-    trackBookingStarted();
+    if (!NAME_PATTERN.test(customerName)) return setError(tErr('name'));
+    if (!phone.trim()) return setError(tErr('phone'));
 
     setSubmitting(true);
     try {
+      const customerPhone = await checkPhone(phone);
+      if (!customerPhone) {
+        setError(tErr('phone'));
+        return;
+      }
+
+      trackBookingStarted();
+
       const res = await fetch('/api/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -395,6 +423,7 @@ export function BookingForm() {
               onChange={(e) => setName(e.target.value)}
               placeholder={t('form.namePlaceholder')}
               autoComplete="name"
+              required
               maxLength={100}
               className={inputClass}
             />
@@ -412,6 +441,9 @@ export function BookingForm() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
+              onBlur={tidyPhone}
+              required
+              maxLength={40}
               placeholder={t('form.phonePlaceholder')}
               autoComplete="tel"
               className={inputClass}
