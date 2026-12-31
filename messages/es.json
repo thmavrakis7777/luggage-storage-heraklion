@@ -260,7 +260,7 @@
       "backpack": "Mochila",
       "cabin": "Cabina / Mediana",
       "large": "Grande",
-      "pricePerDay": "{price} / día",
+      "pricePerDay": "{price} / día online",
       "decrease": "Reducir cantidad: {item}",
       "increase": "Aumentar cantidad: {item}",
       "privacyNote": "Usamos tu nombre y tu teléfono solo para gestionar tu reserva. Consulta nuestra <link>política de privacidad</link> (en inglés).",
@@ -296,6 +296,8 @@
   "success": {
     "title": "Su equipaje está reservado. Su viaje puede comenzar.",
     "reference": "Código de Reserva",
+    "saveWhatsapp": "Guardar en WhatsApp",
+    "saveWhatsappNote": "Abre un mensaje para nosotros con los datos de tu reserva. Envíalo y se quedarán en tu chat.",
     "details": "Detalles de la Reserva",
     "dates": "Fechas",
     "duration": "Duración",
