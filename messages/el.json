@@ -248,7 +248,7 @@
       "name": "Ονοματεπώνυμο",
       "namePlaceholder": "Το όνομά σας",
       "phone": "Τηλέφωνο",
-      "phonePlaceholder": "π.χ. +30 690 000 0000",
+      "phonePlaceholder": "π.χ. 690 000 0000",
       "dropoffDate": "Ημερομηνία Παράδοσης",
       "pickupDate": "Ημερομηνία Παραλαβής",
       "duration": "{days, plural, one {# ημέρα} other {# ημέρες}}",

@@ -248,7 +248,7 @@
       "name": "Nombre Completo",
       "namePlaceholder": "Tu nombre",
       "phone": "Número de Teléfono",
-      "phonePlaceholder": "ej. +30 690 000 0000",
+      "phonePlaceholder": "ej. +34 600 00 00 00",
       "dropoffDate": "Fecha de Entrega",
       "pickupDate": "Fecha de Recogida",
       "duration": "{days, plural, one {# día} other {# días}}",

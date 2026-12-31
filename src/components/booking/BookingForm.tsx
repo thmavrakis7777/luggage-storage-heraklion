@@ -23,7 +23,8 @@ import {
   timeOptionsFor,
   todayInHeraklion,
 } from '@/lib/hours';
-import { normalizePhone, PHONE_PATTERN } from '@/lib/phone';
+import { NAME_PATTERN } from '@/lib/name';
+import { isPhone, normalizePhone } from '@/lib/phone';
 import { trackBookingStarted, trackBookingCompleted } from '@/lib/analytics';
 import type { Locale } from '@/i18n/config';
 import { isSourceLocale } from '@/content/journal/types';
@@ -140,8 +141,8 @@ export function BookingForm() {
     if (pickupDate === dropoffDate && pickupTime <= dropoffTime) {
       return setError(tErr('pickupBeforeDropoffTime'));
     }
-    if (customerName.length < 2) return setError(tErr('name'));
-    if (!PHONE_PATTERN.test(customerPhone)) return setError(tErr('phone'));
+    if (!NAME_PATTERN.test(customerName)) return setError(tErr('name'));
+    if (!isPhone(customerPhone)) return setError(tErr('phone'));
 
     trackBookingStarted();
 

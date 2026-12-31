@@ -248,7 +248,7 @@
       "name": "Volledige Naam",
       "namePlaceholder": "Je naam",
       "phone": "Telefoonnummer",
-      "phonePlaceholder": "bijv. +30 690 000 0000",
+      "phonePlaceholder": "bijv. +31 6 00000000",
       "dropoffDate": "Inleverdatum",
       "pickupDate": "Ophaaldatum",
       "duration": "{days, plural, one {# dag} other {# dagen}}",
